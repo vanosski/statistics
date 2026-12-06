@@ -784,9 +784,9 @@
   {
     "server": "K51",
     "count": 24,
-    "avg_total": 5633,
-    "avg_archer": 2316,
-    "avg_cav": 2018,
+    "avg_total": 5636,
+    "avg_archer": 2320,
+    "avg_cav": 2019,
     "avg_siege": 1297,
     "tiers": {
       "total_pow": {

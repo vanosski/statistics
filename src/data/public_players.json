@@ -9996,10 +9996,10 @@
   {
     "name": "(FOF)NDN3",
     "server": "K51",
-    "total_pow": 10861,
-    "archer_pow": 3765,
-    "cav_pow": 3745,
-    "siege_pow": 3351,
+    "total_pow": 10933,
+    "archer_pow": 3848,
+    "cav_pow": 3753,
+    "siege_pow": 3332,
     "total_pow_tier": "S++",
     "total_pow_color": "#ef4444",
     "archer_pow_tier": "S++",
@@ -10008,9 +10008,9 @@
     "cav_pow_color": "#ef4444",
     "siege_pow_tier": "S++",
     "siege_pow_color": "#ef4444",
-    "dgp": 3075,
+    "dgp": 2953,
     "is_woc_leader": false,
-    "lethal": 24.0
+    "lethal": 25.5
   },
   {
     "name": "(FOF)Lilium",

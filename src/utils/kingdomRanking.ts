@@ -28,10 +28,9 @@ export const KINGDOM_CONFIGS: Record<string, KingdomRankingConfig> = {
   'K191': { redSkills: 0, tierBadge: 'TIER B', badgeClass: 'bg-purple', isCivilWar: true },
   'K292': { redSkills: 3, tierBadge: 'TIER A', badgeClass: 'bg-blue' },
   'K294': { redSkills: 1, tierBadge: 'TIER B', badgeClass: 'bg-purple', isCivilWar: true },
-  'K132': { redSkills: 6, tierBadge: 'TIER S++', badgeClass: 'bg-crimson' },
   'K166': { redSkills: 3, tierBadge: 'TIER S++', badgeClass: 'bg-crimson' },
   'K212': { redSkills: 5, tierBadge: 'TIER S++', badgeClass: 'bg-crimson' },
-  'K83': { redSkills: 1, tierBadge: 'TIER A', badgeClass: 'bg-blue' }
+  'K83': { redSkills: 5, tierBadge: 'TIER S+', badgeClass: 'bg-gold' }
 };
 
 export function getRedSkillMultiplier(skills: number, customBuff?: number): number {

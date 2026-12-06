@@ -2,16 +2,16 @@
   {
     "server": "K116",
     "count": 19,
-    "avg_total": 4476,
-    "avg_archer": 1635,
-    "avg_cav": 1711,
-    "avg_siege": 1129,
+    "avg_total": 4713,
+    "avg_archer": 1741,
+    "avg_cav": 1789,
+    "avg_siege": 1182,
     "tiers": {
       "total_pow": {
         "S++": 1,
         "S+": 0,
-        "S": 4,
-        "A": 6,
+        "S": 3,
+        "A": 7,
         "B": 2,
         "C": 2,
         "D": 4
@@ -29,8 +29,8 @@
         "S++": 1,
         "S+": 0,
         "S": 4,
-        "A": 7,
-        "B": 3,
+        "A": 8,
+        "B": 2,
         "C": 1,
         "D": 3
       },
@@ -48,18 +48,18 @@
   {
     "server": "K138",
     "count": 23,
-    "avg_total": 4655,
-    "avg_archer": 2055,
-    "avg_cav": 1493,
-    "avg_siege": 1106,
+    "avg_total": 4924,
+    "avg_archer": 2196,
+    "avg_cav": 1566,
+    "avg_siege": 1161,
     "tiers": {
       "total_pow": {
         "S++": 0,
         "S+": 0,
         "S": 7,
         "A": 9,
-        "B": 3,
-        "C": 2,
+        "B": 4,
+        "C": 1,
         "D": 2
       },
       "archer_pow": {
@@ -94,10 +94,10 @@
   {
     "server": "K159",
     "count": 25,
-    "avg_total": 3739,
-    "avg_archer": 1953,
-    "avg_cav": 1199,
-    "avg_siege": 586,
+    "avg_total": 3954,
+    "avg_archer": 2083,
+    "avg_cav": 1256,
+    "avg_siege": 614,
     "tiers": {
       "total_pow": {
         "S++": 0,
@@ -131,8 +131,8 @@
         "S+": 0,
         "S": 1,
         "A": 3,
-        "B": 5,
-        "C": 11,
+        "B": 6,
+        "C": 10,
         "D": 5
       }
     }
@@ -140,17 +140,17 @@
   {
     "server": "K162",
     "count": 20,
-    "avg_total": 4095,
-    "avg_archer": 1455,
-    "avg_cav": 1732,
-    "avg_siege": 906,
+    "avg_total": 4317,
+    "avg_archer": 1553,
+    "avg_cav": 1813,
+    "avg_siege": 950,
     "tiers": {
       "total_pow": {
         "S++": 0,
         "S+": 2,
         "S": 2,
-        "A": 2,
-        "B": 7,
+        "A": 3,
+        "B": 6,
         "C": 3,
         "D": 4
       },
@@ -186,26 +186,26 @@
   {
     "server": "K166",
     "count": 22,
-    "avg_total": 4862,
-    "avg_archer": 1971,
-    "avg_cav": 1737,
-    "avg_siege": 1153,
+    "avg_total": 5117,
+    "avg_archer": 2095,
+    "avg_cav": 1816,
+    "avg_siege": 1206,
     "tiers": {
       "total_pow": {
         "S++": 2,
         "S+": 0,
         "S": 6,
         "A": 5,
-        "B": 5,
-        "C": 2,
+        "B": 4,
+        "C": 3,
         "D": 2
       },
       "archer_pow": {
         "S++": 2,
         "S+": 0,
         "S": 3,
-        "A": 7,
-        "B": 7,
+        "A": 6,
+        "B": 8,
         "C": 3,
         "D": 0
       },
@@ -223,8 +223,8 @@
         "S+": 0,
         "S": 5,
         "A": 4,
-        "B": 7,
-        "C": 2,
+        "B": 6,
+        "C": 3,
         "D": 2
       }
     }
@@ -232,16 +232,16 @@
   {
     "server": "K170",
     "count": 24,
-    "avg_total": 4606,
-    "avg_archer": 1841,
-    "avg_cav": 1700,
-    "avg_siege": 1065,
+    "avg_total": 4871,
+    "avg_archer": 1969,
+    "avg_cav": 1784,
+    "avg_siege": 1118,
     "tiers": {
       "total_pow": {
         "S++": 0,
         "S+": 1,
-        "S": 2,
-        "A": 13,
+        "S": 3,
+        "A": 12,
         "B": 4,
         "C": 4,
         "D": 0
@@ -250,8 +250,8 @@
         "S++": 0,
         "S+": 1,
         "S": 5,
-        "A": 7,
-        "B": 6,
+        "A": 8,
+        "B": 5,
         "C": 3,
         "D": 2
       },
@@ -278,17 +278,17 @@
   {
     "server": "K176",
     "count": 22,
-    "avg_total": 4631,
-    "avg_archer": 1456,
-    "avg_cav": 1905,
-    "avg_siege": 1270,
+    "avg_total": 4886,
+    "avg_archer": 1556,
+    "avg_cav": 1997,
+    "avg_siege": 1332,
     "tiers": {
       "total_pow": {
         "S++": 0,
         "S+": 1,
         "S": 3,
-        "A": 13,
-        "B": 2,
+        "A": 11,
+        "B": 4,
         "C": 1,
         "D": 2
       },
@@ -305,9 +305,9 @@
         "S++": 0,
         "S+": 1,
         "S": 7,
-        "A": 10,
+        "A": 9,
         "B": 4,
-        "C": 0,
+        "C": 1,
         "D": 0
       },
       "siege_pow": {
@@ -324,10 +324,10 @@
   {
     "server": "K191",
     "count": 18,
-    "avg_total": 4002,
-    "avg_archer": 1513,
-    "avg_cav": 1671,
-    "avg_siege": 818,
+    "avg_total": 4212,
+    "avg_archer": 1611,
+    "avg_cav": 1746,
+    "avg_siege": 854,
     "tiers": {
       "total_pow": {
         "S++": 0,
@@ -351,8 +351,8 @@
         "S++": 0,
         "S+": 0,
         "S": 4,
-        "A": 8,
-        "B": 2,
+        "A": 9,
+        "B": 1,
         "C": 3,
         "D": 1
       },
@@ -360,8 +360,8 @@
         "S++": 0,
         "S+": 0,
         "S": 2,
-        "A": 5,
-        "B": 7,
+        "A": 4,
+        "B": 8,
         "C": 2,
         "D": 2
       }
@@ -370,10 +370,10 @@
   {
     "server": "K197",
     "count": 25,
-    "avg_total": 4343,
-    "avg_archer": 1803,
-    "avg_cav": 1602,
-    "avg_siege": 937,
+    "avg_total": 4587,
+    "avg_archer": 1925,
+    "avg_cav": 1678,
+    "avg_siege": 983,
     "tiers": {
       "total_pow": {
         "S++": 1,
@@ -406,8 +406,8 @@
         "S++": 1,
         "S+": 1,
         "S": 3,
-        "A": 4,
-        "B": 6,
+        "A": 5,
+        "B": 5,
         "C": 8,
         "D": 2
       }
@@ -416,15 +416,15 @@
   {
     "server": "K212",
     "count": 23,
-    "avg_total": 4761,
-    "avg_archer": 1803,
-    "avg_cav": 1828,
-    "avg_siege": 1129,
+    "avg_total": 5010,
+    "avg_archer": 1917,
+    "avg_cav": 1911,
+    "avg_siege": 1181,
     "tiers": {
       "total_pow": {
         "S++": 1,
-        "S+": 1,
-        "S": 6,
+        "S+": 2,
+        "S": 5,
         "A": 5,
         "B": 4,
         "C": 3,
@@ -451,8 +451,8 @@
       "siege_pow": {
         "S++": 1,
         "S+": 2,
-        "S": 4,
-        "A": 6,
+        "S": 5,
+        "A": 5,
         "B": 4,
         "C": 4,
         "D": 2
@@ -462,10 +462,10 @@
   {
     "server": "K27",
     "count": 25,
-    "avg_total": 4070,
-    "avg_archer": 1718,
-    "avg_cav": 1451,
-    "avg_siege": 900,
+    "avg_total": 4298,
+    "avg_archer": 1833,
+    "avg_cav": 1520,
+    "avg_siege": 944,
     "tiers": {
       "total_pow": {
         "S++": 0,
@@ -481,9 +481,9 @@
         "S+": 0,
         "S": 1,
         "A": 6,
-        "B": 9,
+        "B": 10,
         "C": 5,
-        "D": 3
+        "D": 2
       },
       "cav_pow": {
         "S++": 0,
@@ -508,15 +508,15 @@
   {
     "server": "K282",
     "count": 17,
-    "avg_total": 3950,
-    "avg_archer": 1683,
-    "avg_cav": 1508,
-    "avg_siege": 758,
+    "avg_total": 4158,
+    "avg_archer": 1791,
+    "avg_cav": 1574,
+    "avg_siege": 792,
     "tiers": {
       "total_pow": {
         "S++": 0,
-        "S+": 3,
-        "S": 0,
+        "S+": 2,
+        "S": 1,
         "A": 2,
         "B": 5,
         "C": 3,
@@ -534,10 +534,10 @@
       "cav_pow": {
         "S++": 0,
         "S+": 3,
-        "S": 1,
-        "A": 1,
-        "B": 4,
-        "C": 4,
+        "S": 0,
+        "A": 2,
+        "B": 5,
+        "C": 3,
         "D": 4
       },
       "siege_pow": {
@@ -554,10 +554,10 @@
   {
     "server": "K292",
     "count": 20,
-    "avg_total": 4210,
-    "avg_archer": 1803,
-    "avg_cav": 1462,
-    "avg_siege": 944,
+    "avg_total": 4422,
+    "avg_archer": 1912,
+    "avg_cav": 1524,
+    "avg_siege": 985,
     "tiers": {
       "total_pow": {
         "S++": 1,
@@ -574,8 +574,8 @@
         "S": 2,
         "A": 4,
         "B": 3,
-        "C": 6,
-        "D": 2
+        "C": 5,
+        "D": 3
       },
       "cav_pow": {
         "S++": 2,
@@ -600,10 +600,10 @@
   {
     "server": "K294",
     "count": 25,
-    "avg_total": 2790,
-    "avg_archer": 1148,
-    "avg_cav": 1047,
-    "avg_siege": 593,
+    "avg_total": 2919,
+    "avg_archer": 1213,
+    "avg_cav": 1088,
+    "avg_siege": 617,
     "tiers": {
       "total_pow": {
         "S++": 0,
@@ -620,16 +620,16 @@
         "S": 2,
         "A": 0,
         "B": 1,
-        "C": 8,
-        "D": 13
+        "C": 7,
+        "D": 14
       },
       "cav_pow": {
         "S++": 0,
         "S+": 1,
         "S": 1,
         "A": 2,
-        "B": 5,
-        "C": 5,
+        "B": 4,
+        "C": 6,
         "D": 11
       },
       "siege_pow": {
@@ -646,10 +646,10 @@
   {
     "server": "K336",
     "count": 1,
-    "avg_total": 9806,
-    "avg_archer": 3116,
-    "avg_cav": 3932,
-    "avg_siege": 2758,
+    "avg_total": 10273,
+    "avg_archer": 3303,
+    "avg_cav": 4097,
+    "avg_siege": 2873,
     "tiers": {
       "total_pow": {
         "S++": 1,
@@ -692,10 +692,10 @@
   {
     "server": "K43",
     "count": 25,
-    "avg_total": 3965,
-    "avg_archer": 1663,
-    "avg_cav": 1336,
-    "avg_siege": 965,
+    "avg_total": 4184,
+    "avg_archer": 1781,
+    "avg_cav": 1392,
+    "avg_siege": 1010,
     "tiers": {
       "total_pow": {
         "S++": 1,
@@ -712,8 +712,8 @@
         "S": 2,
         "A": 6,
         "B": 6,
-        "C": 6,
-        "D": 4
+        "C": 7,
+        "D": 3
       },
       "cav_pow": {
         "S++": 0,
@@ -721,8 +721,8 @@
         "S": 0,
         "A": 4,
         "B": 8,
-        "C": 6,
-        "D": 6
+        "C": 7,
+        "D": 5
       },
       "siege_pow": {
         "S++": 1,
@@ -738,10 +738,10 @@
   {
     "server": "K48",
     "count": 25,
-    "avg_total": 3689,
-    "avg_archer": 1458,
-    "avg_cav": 1428,
-    "avg_siege": 802,
+    "avg_total": 3889,
+    "avg_archer": 1554,
+    "avg_cav": 1494,
+    "avg_siege": 840,
     "tiers": {
       "total_pow": {
         "S++": 1,
@@ -784,10 +784,10 @@
   {
     "server": "K57",
     "count": 25,
-    "avg_total": 3940,
-    "avg_archer": 1720,
-    "avg_cav": 1424,
-    "avg_siege": 795,
+    "avg_total": 4147,
+    "avg_archer": 1827,
+    "avg_cav": 1487,
+    "avg_siege": 832,
     "tiers": {
       "total_pow": {
         "S++": 0,
@@ -801,8 +801,8 @@
       "archer_pow": {
         "S++": 0,
         "S+": 1,
-        "S": 4,
-        "A": 5,
+        "S": 3,
+        "A": 6,
         "B": 8,
         "C": 3,
         "D": 4
@@ -813,8 +813,8 @@
         "S": 4,
         "A": 1,
         "B": 8,
-        "C": 5,
-        "D": 6
+        "C": 6,
+        "D": 5
       },
       "siege_pow": {
         "S++": 0,
@@ -830,25 +830,25 @@
   {
     "server": "K60",
     "count": 24,
-    "avg_total": 5334,
-    "avg_archer": 2105,
-    "avg_cav": 2043,
-    "avg_siege": 1185,
+    "avg_total": 5652,
+    "avg_archer": 2256,
+    "avg_cav": 2148,
+    "avg_siege": 1246,
     "tiers": {
       "total_pow": {
         "S++": 0,
         "S+": 3,
         "S": 8,
-        "A": 8,
-        "B": 5,
+        "A": 9,
+        "B": 4,
         "C": 0,
         "D": 0
       },
       "archer_pow": {
         "S++": 0,
         "S+": 3,
-        "S": 3,
-        "A": 15,
+        "S": 4,
+        "A": 14,
         "B": 3,
         "C": 0,
         "D": 0
@@ -856,9 +856,9 @@
       "cav_pow": {
         "S++": 0,
         "S+": 2,
-        "S": 7,
-        "A": 15,
-        "B": 0,
+        "S": 8,
+        "A": 13,
+        "B": 1,
         "C": 0,
         "D": 0
       },
@@ -876,18 +876,18 @@
   {
     "server": "K83",
     "count": 24,
-    "avg_total": 5025,
-    "avg_archer": 2027,
-    "avg_cav": 1818,
-    "avg_siege": 1179,
+    "avg_total": 5304,
+    "avg_archer": 2164,
+    "avg_cav": 1904,
+    "avg_siege": 1235,
     "tiers": {
       "total_pow": {
         "S++": 1,
         "S+": 2,
         "S": 5,
         "A": 7,
-        "B": 6,
-        "C": 2,
+        "B": 5,
+        "C": 3,
         "D": 1
       },
       "archer_pow": {
@@ -895,15 +895,15 @@
         "S+": 0,
         "S": 8,
         "A": 7,
-        "B": 5,
-        "C": 2,
+        "B": 4,
+        "C": 3,
         "D": 1
       },
       "cav_pow": {
         "S++": 1,
         "S+": 2,
-        "S": 6,
-        "A": 6,
+        "S": 7,
+        "A": 5,
         "B": 1,
         "C": 6,
         "D": 2
@@ -922,10 +922,10 @@
   {
     "server": "K88",
     "count": 22,
-    "avg_total": 3759,
-    "avg_archer": 1389,
-    "avg_cav": 1520,
-    "avg_siege": 849,
+    "avg_total": 3961,
+    "avg_archer": 1479,
+    "avg_cav": 1591,
+    "avg_siege": 890,
     "tiers": {
       "total_pow": {
         "S++": 0,
@@ -933,8 +933,8 @@
         "S": 2,
         "A": 6,
         "B": 4,
-        "C": 6,
-        "D": 4
+        "C": 7,
+        "D": 3
       },
       "archer_pow": {
         "S++": 0,
@@ -948,8 +948,8 @@
       "cav_pow": {
         "S++": 0,
         "S+": 0,
-        "S": 3,
-        "A": 8,
+        "S": 2,
+        "A": 9,
         "B": 3,
         "C": 4,
         "D": 4
@@ -968,18 +968,18 @@
   {
     "server": "K91",
     "count": 20,
-    "avg_total": 3897,
-    "avg_archer": 1842,
-    "avg_cav": 1383,
-    "avg_siege": 672,
+    "avg_total": 4125,
+    "avg_archer": 1968,
+    "avg_cav": 1450,
+    "avg_siege": 705,
     "tiers": {
       "total_pow": {
         "S++": 1,
         "S+": 0,
         "S": 1,
         "A": 3,
-        "B": 5,
-        "C": 10,
+        "B": 6,
+        "C": 9,
         "D": 0
       },
       "archer_pow": {

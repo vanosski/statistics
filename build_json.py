@@ -52,17 +52,14 @@ def calc_unit_power(row, unit_prefix):
     mult_pool = (u_dmg + t_dmg) + 0.5 * (u_dmgr + t_dmgr)
     raw_power = ((base_pool + support_pool) * mult_pool) / 1000.0
     
-    # Lethal scaling test:
-    # Scale Archer power by 1% to 8% based on lethal % (1% at 4% lethal, 8% at 28% lethal)
-    # Scale Cav & Siege power by 1% to 5% based on lethal % (1% at 4% lethal, 5% at 28% lethal)
+    # Lethal scaling:
+    # Archer: 0.6 * Lethal % (e.g. 20% -> +12.0%, 24.5% -> +14.7%)
+    # Cav & Siege: cut by 1/3 -> 0.4 * Lethal % (e.g. 20% -> +8.0%, 24.5% -> +9.8%)
     lethal_val = (row.get('Lethal %', 0) or 0) * 100.0
-    clamped_lethal = max(4.0, min(28.0, lethal_val))
-    fraction = (clamped_lethal - 4.0) / (28.0 - 4.0)
-    
     if unit_prefix == 'Archer':
-        bonus_pct = 1.0 + fraction * (8.0 - 1.0)
+        bonus_pct = lethal_val * 0.6
     else:
-        bonus_pct = 1.0 + fraction * (5.0 - 1.0)
+        bonus_pct = lethal_val * 0.4
         
     return math.ceil(raw_power * (1.0 + bonus_pct / 100.0))
 

@@ -16,7 +16,7 @@ export const KINGDOM_CONFIGS: Record<string, KingdomRankingConfig> = {
   'K91': { redSkills: 3, tierBadge: 'TIER A', badgeClass: 'bg-blue', isCivilWar: true },
   'K159': { redSkills: 1, tierBadge: 'TIER B', badgeClass: 'bg-purple', isCivilWar: true },
   'K282': { redSkills: 1, tierBadge: 'TIER B', badgeClass: 'bg-purple' },
-  'K170': { redSkills: 1, tierBadge: 'TIER A', badgeClass: 'bg-blue', customBuff: 0.03 },
+  'K170': { redSkills: 1, tierBadge: 'TIER S', badgeClass: 'bg-emerald', customBuff: 0.03 },
   'K57': { redSkills: 2, tierBadge: 'TIER A', badgeClass: 'bg-blue' },
   'K138': { redSkills: 1, tierBadge: 'TIER A', badgeClass: 'bg-blue' },
   'K43': { redSkills: 1, tierBadge: 'TIER A', badgeClass: 'bg-blue', isCivilWar: true },
@@ -30,7 +30,7 @@ export const KINGDOM_CONFIGS: Record<string, KingdomRankingConfig> = {
   'K166': { redSkills: 3, tierBadge: 'TIER S++', badgeClass: 'bg-crimson' },
   'K212': { redSkills: 5, tierBadge: 'TIER S++', badgeClass: 'bg-crimson' },
   'K83': { redSkills: 5, tierBadge: 'TIER S++', badgeClass: 'bg-crimson' },
-  'K51': { redSkills: 4, tierBadge: 'TIER S', badgeClass: 'bg-emerald' }
+  'K51': { redSkills: 4, tierBadge: 'TIER S++', badgeClass: 'bg-crimson' }
 };
 
 export function getRedSkillMultiplier(skills: number, customBuff?: number): number {

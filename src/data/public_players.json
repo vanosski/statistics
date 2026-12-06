@@ -9996,10 +9996,10 @@
   {
     "name": "(FOF)NDN3",
     "server": "K51",
-    "total_pow": 10933,
-    "archer_pow": 3848,
+    "total_pow": 10946,
+    "archer_pow": 3854,
     "cav_pow": 3753,
-    "siege_pow": 3332,
+    "siege_pow": 3339,
     "total_pow_tier": "S++",
     "total_pow_color": "#ef4444",
     "archer_pow_tier": "S++",

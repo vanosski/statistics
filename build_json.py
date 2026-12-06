@@ -69,19 +69,24 @@ df_master['cav_pow'] = df_master.apply(lambda r: calc_unit_power(r, 'Cav'), axis
 df_master['sg_pow'] = df_master.apply(lambda r: calc_unit_power(r, 'Siege'), axis=1)
 df_master['tot_pow'] = df_master['arc_pow'] + df_master['cav_pow'] + df_master['sg_pow']
 
-def get_tier_and_color(val, p80, p60, p40, p20, p95=None, p98=None):
-    if p98 is not None and val >= p98: return 'S++', '#ef4444'
-    if p95 is not None and val >= p95: return 'S+', '#f59e0b'
-    if val >= p80: return 'S', '#10b981'
-    elif val >= p60: return 'A', '#3b82f6'
-    elif val >= p40: return 'B', '#8b5cf6'
-    elif val >= p20: return 'C', '#64748b'
+def get_tier_and_color(val, t_c, t_b, t_a, t_s, t_sp=None, t_spp=None):
+    if t_spp is not None and val >= t_spp: return 'S++', '#ef4444'
+    if t_sp is not None and val >= t_sp: return 'S+', '#f59e0b'
+    if val >= t_s: return 'S', '#10b981'
+    elif val >= t_a: return 'A', '#3b82f6'
+    elif val >= t_b: return 'B', '#8b5cf6'
+    elif val >= t_c: return 'C', '#64748b'
     else: return 'D', '#475569'
 
-p_tot = np.percentile(df_master['tot_pow'], [20, 40, 60, 82, 94, 98])
-p_arc = np.percentile(df_master['arc_pow'], [20, 40, 60, 82, 94, 98])
-p_cav = np.percentile(df_master['cav_pow'], [20, 40, 60, 82, 94, 98])
-p_sg = np.percentile(df_master['sg_pow'], [20, 40, 60, 82, 94, 98])
+def peak_thresholds(series):
+    peak = float(series.max()) if len(series) > 0 else 1.0
+    # [C (25%), B (35%), A (45%), S (55%), S+ (65%), S++ (85%)]
+    return [peak * 0.25, peak * 0.35, peak * 0.45, peak * 0.55, peak * 0.65, peak * 0.85]
+
+p_tot = peak_thresholds(df_master['tot_pow'])
+p_arc = peak_thresholds(df_master['arc_pow'])
+p_cav = peak_thresholds(df_master['cav_pow'])
+p_sg = peak_thresholds(df_master['sg_pow'])
 
 woc_leaders = {}
 for kd, grp in df_master.groupby('Server'):

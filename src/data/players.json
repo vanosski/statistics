@@ -1,6 +1,6 @@
 [
   {
-    "name": "\u2022Pain\u2022",
+    "name": "Pain",
     "server": "K91",
     "archer_pow": 3352,
     "cav_pow": 3747,
@@ -504,7 +504,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "Nico\u2022",
+    "name": "Nico",
     "server": "K91",
     "archer_pow": 1619,
     "cav_pow": 1049,
@@ -560,7 +560,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "\u2020LORD\u2022ZARIEL\u2020",
+    "name": "\u2020LORDZARIEL\u2020",
     "server": "K91",
     "archer_pow": 1676,
     "cav_pow": 1011,
@@ -1008,7 +1008,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "\u2022Scorpio\u2022NM85",
+    "name": "ScorpioNM85",
     "server": "K91",
     "archer_pow": 1757,
     "cav_pow": 1146,
@@ -1064,7 +1064,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "\u2022BigBoss\u2022NM85",
+    "name": "BigBossNM85",
     "server": "K91",
     "archer_pow": 1801,
     "cav_pow": 943,
@@ -2296,7 +2296,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "\u0f3a\u80a5\u8005\u5148\u98df\u0f3b",
+    "name": "\u80a5\u8005\u5148\u98df",
     "server": "K176",
     "archer_pow": 1738,
     "cav_pow": 1704,
@@ -2352,7 +2352,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "\u0f3a\u7480\u74a8\u661f\u8fb0\u0f3b",
+    "name": "\u7480\u74a8\u661f\u8fb0",
     "server": "K176",
     "archer_pow": 1901,
     "cav_pow": 2631,
@@ -3528,7 +3528,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "\u2022 Unhealthy \u2022",
+    "name": "Unhealthy",
     "server": "K88",
     "archer_pow": 1206,
     "cav_pow": 1559,
@@ -3864,7 +3864,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "\u2022 Matador \u2022",
+    "name": "Matador",
     "server": "K88",
     "archer_pow": 1868,
     "cav_pow": 1583,
@@ -4536,7 +4536,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "\u0f3a\u2022TEOM\u039bN\u2022\u0f3b",
+    "name": "TEOMAN",
     "server": "K88",
     "archer_pow": 1074,
     "cav_pow": 888,
@@ -4592,7 +4592,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "\u0f3a\u2022PEPE\u2022\u0f3b",
+    "name": "PEPE",
     "server": "K88",
     "archer_pow": 1277,
     "cav_pow": 1070,
@@ -6160,7 +6160,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "[TFC]\u2020\u2022.\u0e28\u0e40\u0e49\u0e14\u0e2d\u0e40.\u2022\u2020",
+    "name": "[TFC]\u2020.\u0e28\u0e40\u0e49\u0e14\u0e2d\u0e40.\u2020",
     "server": "K57",
     "archer_pow": 1789,
     "cav_pow": 941,
@@ -6328,7 +6328,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "[TFC]MEHRAB\u2022",
+    "name": "[TFC]MEHRAB",
     "server": "K57",
     "archer_pow": 826,
     "cav_pow": 1554,
@@ -6608,7 +6608,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "(FLY)\u0f3aPEPE\u0f3b",
+    "name": "(FLY)PEPE",
     "server": "K43",
     "archer_pow": 1084,
     "cav_pow": 1424,
@@ -7392,7 +7392,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "(MBD)\u0f3aSoki\u0f3b",
+    "name": "(MBD)Soki",
     "server": "K43",
     "archer_pow": 1959,
     "cav_pow": 998,
@@ -7616,7 +7616,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "(RyB)BL\u039bCKP\u039bNTH\u03a3R",
+    "name": "(RyB)BLACKPANTHER",
     "server": "K43",
     "archer_pow": 1432,
     "cav_pow": 1485,
@@ -10080,7 +10080,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "(PLY)\u0f3aPEPE\u0f3b",
+    "name": "(PLY)PEPE",
     "server": "K282",
     "archer_pow": 1124,
     "cav_pow": 1441,
@@ -10416,7 +10416,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "(Mac)\u0f3aKinG\u4e96Eblis\u0f3b",
+    "name": "(Mac)KinG\u4e96Eblis",
     "server": "K282",
     "archer_pow": 2040,
     "cav_pow": 1477,
@@ -16744,7 +16744,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "(LAW)\u2022PaSha\u2022",
+    "name": "(LAW)PaSha",
     "server": "K294",
     "archer_pow": 203,
     "cav_pow": 976,
@@ -16912,7 +16912,7 @@
     "is_woc_leader": true
   },
   {
-    "name": "(LAW)\u2022\u015eahar\u2022",
+    "name": "(LAW)\u015eahar",
     "server": "K294",
     "archer_pow": 759,
     "cav_pow": 148,
@@ -17080,7 +17080,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "(LAW)\u0393AAAP",
+    "name": "(LAW)GAAAP",
     "server": "K294",
     "archer_pow": 1026,
     "cav_pow": 183,
@@ -19544,7 +19544,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "(FOV)\u24b7\u24b6\u24c7\u24c7\u24ba\u24c9\u24c9",
+    "name": "(FOV)BARRETT",
     "server": "K166",
     "archer_pow": 2248,
     "cav_pow": 2153,
@@ -19824,7 +19824,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "(FOV)\ua9c1\u0f3a\u5e73\u5b89\u559c\u4e50\u0f3b\ua9c2",
+    "name": "(FOV)\u5e73\u5b89\u559c\u4e50",
     "server": "K166",
     "archer_pow": 1801,
     "cav_pow": 1840,
@@ -24528,7 +24528,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "(RaW)\u00a9\u2022TANK\u00a9\u2022",
+    "name": "(RaW)\u00a9TANK\u00a9",
     "server": "K138",
     "archer_pow": 1754,
     "cav_pow": 1736,
@@ -25032,7 +25032,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "(RaW)\u00a9\u2022SGT\u00a9\u2022",
+    "name": "(RaW)\u00a9SGT\u00a9",
     "server": "K138",
     "archer_pow": 2281,
     "cav_pow": 1640,
@@ -25928,7 +25928,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "(GFY)\u300e\u534a\u751f\u2022\u70df\u706b\u300f",
+    "name": "(GFY)\u300e\u534a\u751f\u70df\u706b\u300f",
     "server": "K83",
     "archer_pow": 2712,
     "cav_pow": 2419,
@@ -27888,7 +27888,7 @@
     "is_woc_leader": true
   },
   {
-    "name": "(FOF)\ua9c1CAT HP\ua9c2",
+    "name": "(FOF)CAT HP",
     "server": "K51",
     "archer_pow": 3815,
     "cav_pow": 3925,
@@ -28392,7 +28392,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "(AOT)\u0f3aChewbacca\u0f3b",
+    "name": "(AOT)Chewbacca",
     "server": "K170",
     "archer_pow": 2126,
     "cav_pow": 1128,
@@ -29008,7 +29008,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "(AOT)Mr\u2022Apple.\u2022\u00b0",
+    "name": "(AOT)MrApple.\u00b0",
     "server": "K170",
     "archer_pow": 2571,
     "cav_pow": 1936,
@@ -29400,7 +29400,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "(FOF)\u0f3aLuci\u0f3b",
+    "name": "(FOF)Luci",
     "server": "K51",
     "archer_pow": 1131,
     "cav_pow": 1992,
@@ -29512,7 +29512,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "(FOF)\u0f3aLilliana\u0f3b",
+    "name": "(FOF)Lilliana",
     "server": "K51",
     "archer_pow": 2466,
     "cav_pow": 2150,
@@ -29568,7 +29568,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "(FOF)\u0f3aVampire\u65e0\u90aa\u0f3b",
+    "name": "(FOF)Vampire\u65e0\u90aa",
     "server": "K51",
     "archer_pow": 2187,
     "cav_pow": 2244,
@@ -29680,7 +29680,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "(FOF)\u0f3a\u519c\u573a6\u0f3b",
+    "name": "(FOF)\u519c\u573a6",
     "server": "K51",
     "archer_pow": 2295,
     "cav_pow": 650,
@@ -29736,7 +29736,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "(FOF)\u0f3a\u519c\u573a11\u0f3b",
+    "name": "(FOF)\u519c\u573a11",
     "server": "K51",
     "archer_pow": 2123,
     "cav_pow": 1957,
@@ -29792,7 +29792,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "(FOF)\u0f3a\u519c\u573a3\u0f3b",
+    "name": "(FOF)\u519c\u573a3",
     "server": "K51",
     "archer_pow": 2335,
     "cav_pow": 2141,
@@ -29848,7 +29848,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "(FOF)\u0428H\u0399T\u03a3_F\u03a3\u0394\u0393",
+    "name": "(FOF)WHITE_FEAR",
     "server": "K51",
     "archer_pow": 2554,
     "cav_pow": 1920,
@@ -29960,7 +29960,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "(FOF)\u0f3a\u3057\u3072\u30c9\u308a\u0f3b",
+    "name": "(FOF)\u3057\u3072\u30c9\u308a",
     "server": "K51",
     "archer_pow": 3255,
     "cav_pow": 2668,
@@ -30072,7 +30072,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "(FOF)\u0f3a\u519c\u573a20\u0f3b",
+    "name": "(FOF)\u519c\u573a20",
     "server": "K51",
     "archer_pow": 2407,
     "cav_pow": 2178,
@@ -30240,7 +30240,7 @@
     "is_woc_leader": false
   },
   {
-    "name": "(FOF)\u0f3a\u519c\u573a10\u0f3b",
+    "name": "(FOF)\u519c\u573a10",
     "server": "K51",
     "archer_pow": 2022,
     "cav_pow": 1970,

@@ -97,10 +97,10 @@ players_list = []
 for idx, r in df_master.iterrows():
     p_name = str(r['Player Name']).strip()
     kd = str(r['Server']).strip()
-    tot_tier, tot_col = get_tier_and_color(r['tot_pow'], p_tot[3], p_tot[2], p_tot[1], p_tot[0], p_tot[4], p_tot[5])
-    arc_tier, arc_col = get_tier_and_color(r['arc_pow'], p_arc[3], p_arc[2], p_arc[1], p_arc[0], p_arc[4], p_arc[5])
-    cav_tier, cav_col = get_tier_and_color(r['cav_pow'], p_cav[3], p_cav[2], p_cav[1], p_cav[0], p_cav[4], p_cav[5])
-    sg_tier, sg_col = get_tier_and_color(r['sg_pow'], p_sg[3], p_sg[2], p_sg[1], p_sg[0], p_sg[4], p_sg[5])
+    tot_tier, tot_col = get_tier_and_color(r['tot_pow'], p_tot[0], p_tot[1], p_tot[2], p_tot[3], p_tot[4], p_tot[5])
+    arc_tier, arc_col = get_tier_and_color(r['arc_pow'], p_arc[0], p_arc[1], p_arc[2], p_arc[3], p_arc[4], p_arc[5])
+    cav_tier, cav_col = get_tier_and_color(r['cav_pow'], p_cav[0], p_cav[1], p_cav[2], p_cav[3], p_cav[4], p_cav[5])
+    sg_tier, sg_col = get_tier_and_color(r['sg_pow'], p_sg[0], p_sg[1], p_sg[2], p_sg[3], p_sg[4], p_sg[5])
     
     is_woc = (woc_leaders.get(kd) == p_name)
     
@@ -178,13 +178,13 @@ for kd, grp in df_master.groupby('Server'):
         counts = {'S++': 0, 'S+': 0, 'S': 0, 'A': 0, 'B': 0, 'C': 0, 'D': 0}
         for _, pr in grp_top25.iterrows():
             if metric == 'total_pow':
-                t, _ = get_tier_and_color(pr['tot_pow'], p_tot[3], p_tot[2], p_tot[1], p_tot[0], p_tot[4], p_tot[5])
+                t, _ = get_tier_and_color(pr['tot_pow'], p_tot[0], p_tot[1], p_tot[2], p_tot[3], p_tot[4], p_tot[5])
             elif metric == 'archer_pow':
-                t, _ = get_tier_and_color(pr['arc_pow'], p_arc[3], p_arc[2], p_arc[1], p_arc[0], p_arc[4], p_arc[5])
+                t, _ = get_tier_and_color(pr['arc_pow'], p_arc[0], p_arc[1], p_arc[2], p_arc[3], p_arc[4], p_arc[5])
             elif metric == 'cav_pow':
-                t, _ = get_tier_and_color(pr['cav_pow'], p_cav[3], p_cav[2], p_cav[1], p_cav[0], p_cav[4], p_cav[5])
+                t, _ = get_tier_and_color(pr['cav_pow'], p_cav[0], p_cav[1], p_cav[2], p_cav[3], p_cav[4], p_cav[5])
             elif metric == 'siege_pow':
-                t, _ = get_tier_and_color(pr['sg_pow'], p_sg[3], p_sg[2], p_sg[1], p_sg[0], p_sg[4], p_sg[5])
+                t, _ = get_tier_and_color(pr['sg_pow'], p_sg[0], p_sg[1], p_sg[2], p_sg[3], p_sg[4], p_sg[5])
             counts[t] = counts.get(t, 0) + 1
         return counts
 

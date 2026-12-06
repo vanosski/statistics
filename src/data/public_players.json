@@ -10051,25 +10051,6 @@
     "lethal": 23.5
   },
   {
-    "name": "(FLY)\u7eb5\u6a2a\u706c\u4e1c\u98ce_54",
-    "server": "K88",
-    "total_pow": 3072,
-    "archer_pow": 1160,
-    "cav_pow": 1500,
-    "siege_pow": 412,
-    "total_pow_tier": "C",
-    "total_pow_color": "#64748b",
-    "archer_pow_tier": "C",
-    "archer_pow_color": "#64748b",
-    "cav_pow_tier": "B",
-    "cav_pow_color": "#8b5cf6",
-    "siege_pow_tier": "D",
-    "siege_pow_color": "#475569",
-    "dgp": 997,
-    "is_woc_leader": false,
-    "lethal": 23.5
-  },
-  {
     "name": "(FLY)\u7eb5\u6a2a\u706c\u79bb\u706b_54",
     "server": "K88",
     "total_pow": 5592,
@@ -10241,25 +10222,6 @@
     "lethal": 24.0
   },
   {
-    "name": "(FLY)IvanA_54",
-    "server": "K88",
-    "total_pow": 2390,
-    "archer_pow": 784,
-    "cav_pow": 998,
-    "siege_pow": 608,
-    "total_pow_tier": "D",
-    "total_pow_color": "#475569",
-    "archer_pow_tier": "D",
-    "archer_pow_color": "#475569",
-    "cav_pow_tier": "D",
-    "cav_pow_color": "#475569",
-    "siege_pow_tier": "D",
-    "siege_pow_color": "#475569",
-    "dgp": 757,
-    "is_woc_leader": false,
-    "lethal": 12.0
-  },
-  {
     "name": "(FLY)xIxCHUxIx",
     "server": "K88",
     "total_pow": 4857,
@@ -10374,25 +10336,6 @@
     "lethal": 20.0
   },
   {
-    "name": "(FLY)IvanB_54",
-    "server": "K88",
-    "total_pow": 2410,
-    "archer_pow": 792,
-    "cav_pow": 936,
-    "siege_pow": 682,
-    "total_pow_tier": "D",
-    "total_pow_color": "#475569",
-    "archer_pow_tier": "D",
-    "archer_pow_color": "#475569",
-    "cav_pow_tier": "D",
-    "cav_pow_color": "#475569",
-    "siege_pow_tier": "D",
-    "siege_pow_color": "#475569",
-    "dgp": 745,
-    "is_woc_leader": false,
-    "lethal": 20.0
-  },
-  {
     "name": "(FLY)Lukasz92",
     "server": "K88",
     "total_pow": 4426,
@@ -10410,25 +10353,6 @@
     "dgp": 514,
     "is_woc_leader": false,
     "lethal": 23.5
-  },
-  {
-    "name": "(FLY)\u0421\u043e\u0440\u043e\u043a\u0410",
-    "server": "K88",
-    "total_pow": 2788,
-    "archer_pow": 686,
-    "cav_pow": 1685,
-    "siege_pow": 417,
-    "total_pow_tier": "C",
-    "total_pow_color": "#64748b",
-    "archer_pow_tier": "D",
-    "archer_pow_color": "#475569",
-    "cav_pow_tier": "B",
-    "cav_pow_color": "#8b5cf6",
-    "siege_pow_tier": "D",
-    "siege_pow_color": "#475569",
-    "dgp": 981,
-    "is_woc_leader": false,
-    "lethal": 22.0
   },
   {
     "name": "(FLY)TheMUMMY",

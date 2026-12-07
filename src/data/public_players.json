@@ -11170,5 +11170,24 @@
     "dgp": 884,
     "is_woc_leader": false,
     "lethal": 20.0
+  },
+  {
+    "name": "(OKI)TEDDYBEAR",
+    "server": "K57",
+    "total_pow": 7110,
+    "archer_pow": 2608,
+    "cav_pow": 2403,
+    "siege_pow": 2099,
+    "total_pow_tier": "S",
+    "total_pow_color": "#10b981",
+    "archer_pow_tier": "S+",
+    "archer_pow_color": "#f59e0b",
+    "cav_pow_tier": "S",
+    "cav_pow_color": "#10b981",
+    "siege_pow_tier": "S",
+    "siege_pow_color": "#10b981",
+    "dgp": 1489,
+    "is_woc_leader": false,
+    "lethal": 29.5
   }
 ]

@@ -35,6 +35,14 @@ export const KINGDOM_CONFIGS: Record<string, KingdomRankingConfig> = {
   'K267': { redSkills: 1, tierBadge: 'TIER B', badgeClass: 'bg-purple' }
 };
 
+export function getDynamicTier(rank: number): { tierBadge: string; badgeClass: string } {
+  if (rank <= 4) return { tierBadge: 'TIER S++', badgeClass: 'bg-crimson' };
+  if (rank <= 6) return { tierBadge: 'TIER S+', badgeClass: 'bg-gold' };
+  if (rank <= 11) return { tierBadge: 'TIER S', badgeClass: 'bg-emerald' };
+  if (rank <= 17) return { tierBadge: 'TIER A', badgeClass: 'bg-blue' };
+  return { tierBadge: 'TIER B', badgeClass: 'bg-purple' };
+}
+
 export function getRedSkillMultiplier(skills: number, customBuff?: number): number {
   if (customBuff !== undefined) return customBuff;
   if (skills <= 0) return 0.0;
@@ -91,8 +99,16 @@ export function getRankedKingdoms(kingdoms: KingdomSummary[], players: Player[])
 
   calculated.sort((a, b) => b.finalKingdomPower - a.finalKingdomPower);
 
-  return calculated.map((item, idx) => ({
-    ...item,
-    rank: idx + 1
-  }));
+  return calculated.map((item, idx) => {
+    const rank = idx + 1;
+    const dynamicTier = getDynamicTier(rank);
+    return {
+      ...item,
+      rank,
+      config: {
+        ...item.config,
+        ...dynamicTier
+      }
+    };
+  });
 }

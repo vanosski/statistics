@@ -11,7 +11,7 @@ export interface KingdomRankingConfig {
 export const KINGDOM_CONFIGS: Record<string, KingdomRankingConfig> = {
   'K197': { redSkills: 5, tierBadge: 'TIER S+', badgeClass: 'bg-gold' },
   'K60': { redSkills: 1, tierBadge: 'TIER S+', badgeClass: 'bg-gold' },
-  'K176': { redSkills: 1, tierBadge: 'TIER S', badgeClass: 'bg-emerald' },
+  'K176': { redSkills: 5, tierBadge: 'TIER S', badgeClass: 'bg-emerald' },
   'K116': { redSkills: 4, tierBadge: 'TIER S', badgeClass: 'bg-emerald' },
   'K91': { redSkills: 3, tierBadge: 'TIER A', badgeClass: 'bg-blue', isCivilWar: true },
   'K159': { redSkills: 1, tierBadge: 'TIER B', badgeClass: 'bg-purple', isCivilWar: true },

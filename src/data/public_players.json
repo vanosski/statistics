@@ -7239,7 +7239,7 @@
     "lethal": 23.0
   },
   {
-    "name": "(FOF)COEHOE",
+    "name": "(FOF)CAT",
     "server": "K51",
     "total_pow": 11211,
     "archer_pow": 3867,
@@ -8951,29 +8951,29 @@
   {
     "name": "(NBG)\u68a6\u5c71\u6cb3",
     "server": "K176",
-    "total_pow": 4255,
-    "archer_pow": 681,
-    "cav_pow": 2215,
-    "siege_pow": 1359,
+    "total_pow": 4660,
+    "archer_pow": 771,
+    "cav_pow": 2410,
+    "siege_pow": 1479,
     "total_pow_tier": "B",
     "total_pow_color": "#8b5cf6",
     "archer_pow_tier": "D",
     "archer_pow_color": "#475569",
-    "cav_pow_tier": "A",
-    "cav_pow_color": "#3b82f6",
+    "cav_pow_tier": "S",
+    "cav_pow_color": "#10b981",
     "siege_pow_tier": "B",
     "siege_pow_color": "#8b5cf6",
     "dgp": 669,
     "is_woc_leader": false,
-    "lethal": 0.0
+    "lethal": 22.0
   },
   {
     "name": "(NBG)\u6e29\u6c34\u716e\u9752\u86d9",
     "server": "K176",
-    "total_pow": 4166,
-    "archer_pow": 1113,
-    "cav_pow": 1983,
-    "siege_pow": 1070,
+    "total_pow": 4601,
+    "archer_pow": 1260,
+    "cav_pow": 2157,
+    "siege_pow": 1184,
     "total_pow_tier": "B",
     "total_pow_color": "#8b5cf6",
     "archer_pow_tier": "C",
@@ -8984,7 +8984,7 @@
     "siege_pow_color": "#64748b",
     "dgp": 1151,
     "is_woc_leader": false,
-    "lethal": 0.0
+    "lethal": 22.0
   },
   {
     "name": "(NBG)~Seraphim\u71be\u7fbd~",

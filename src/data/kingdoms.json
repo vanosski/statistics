@@ -278,10 +278,10 @@
   {
     "server": "K176",
     "count": 24,
-    "avg_total": 5723,
-    "avg_archer": 1820,
-    "avg_cav": 2312,
-    "avg_siege": 1589,
+    "avg_total": 5758,
+    "avg_archer": 1830,
+    "avg_cav": 2328,
+    "avg_siege": 1599,
     "tiers": {
       "total_pow": {
         "S++": 2,
@@ -304,8 +304,8 @@
       "cav_pow": {
         "S++": 2,
         "S+": 2,
-        "S": 8,
-        "A": 10,
+        "S": 9,
+        "A": 9,
         "B": 1,
         "C": 1,
         "D": 0

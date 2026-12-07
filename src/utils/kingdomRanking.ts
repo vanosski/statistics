@@ -35,12 +35,15 @@ export const KINGDOM_CONFIGS: Record<string, KingdomRankingConfig> = {
   'K267': { redSkills: 1, tierBadge: 'TIER B', badgeClass: 'bg-purple' }
 };
 
-export function getDynamicTier(rank: number): { tierBadge: string; badgeClass: string } {
-  if (rank <= 4) return { tierBadge: 'TIER S++', badgeClass: 'bg-crimson' };
-  if (rank <= 6) return { tierBadge: 'TIER S+', badgeClass: 'bg-gold' };
-  if (rank <= 11) return { tierBadge: 'TIER S', badgeClass: 'bg-emerald' };
-  if (rank <= 17) return { tierBadge: 'TIER A', badgeClass: 'bg-blue' };
-  return { tierBadge: 'TIER B', badgeClass: 'bg-purple' };
+export function getDynamicTier(power: number, topPower: number): { tierBadge: string; badgeClass: string } {
+  const ratio = topPower > 0 ? power / topPower : 0;
+  if (ratio >= 0.95) return { tierBadge: 'TIER S++', badgeClass: 'bg-crimson' };
+  if (ratio >= 0.90) return { tierBadge: 'TIER S+', badgeClass: 'bg-gold' };
+  if (ratio >= 0.82) return { tierBadge: 'TIER S', badgeClass: 'bg-emerald' };
+  if (ratio >= 0.75) return { tierBadge: 'TIER A', badgeClass: 'bg-blue' };
+  if (ratio >= 0.68) return { tierBadge: 'TIER B', badgeClass: 'bg-purple' };
+  if (ratio >= 0.60) return { tierBadge: 'TIER C', badgeClass: 'bg-purple' };
+  return { tierBadge: 'TIER D', badgeClass: 'bg-purple' };
 }
 
 export function getRedSkillMultiplier(skills: number, customBuff?: number): number {
@@ -99,9 +102,11 @@ export function getRankedKingdoms(kingdoms: KingdomSummary[], players: Player[])
 
   calculated.sort((a, b) => b.finalKingdomPower - a.finalKingdomPower);
 
+  const topPower = calculated.length > 0 ? calculated[0].finalKingdomPower : 0;
+
   return calculated.map((item, idx) => {
     const rank = idx + 1;
-    const dynamicTier = getDynamicTier(rank);
+    const dynamicTier = getDynamicTier(item.finalKingdomPower, topPower);
     return {
       ...item,
       rank,

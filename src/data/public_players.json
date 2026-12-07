@@ -10239,5 +10239,24 @@
     "dgp": 361,
     "is_woc_leader": false,
     "lethal": 21.5
+  },
+  {
+    "name": "MVP",
+    "server": "K88",
+    "total_pow": 3309,
+    "archer_pow": 1194,
+    "cav_pow": 1538,
+    "siege_pow": 577,
+    "total_pow_tier": "C",
+    "total_pow_color": "#64748b",
+    "archer_pow_tier": "C",
+    "archer_pow_color": "#64748b",
+    "cav_pow_tier": "B",
+    "cav_pow_color": "#8b5cf6",
+    "siege_pow_tier": "D",
+    "siege_pow_color": "#475569",
+    "dgp": 943,
+    "is_woc_leader": false,
+    "lethal": 20.5
   }
 ]

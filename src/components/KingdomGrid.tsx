@@ -50,12 +50,16 @@ export const KingdomGrid: React.FC<KingdomGridProps> = ({ kingdoms, players, onO
           const wocLeader = kd.wocLeader;
           const activeUnit = selectedUnits[kd.server] || 'total_pow';
 
+          const isVacation = kd.server === 'K292';
+
           return (
             <div
               key={kd.server}
               className="kingdom-card"
               onClick={() => onOpenKdModal(kd.server)}
               style={{
+                position: 'relative',
+                overflow: 'hidden',
                 background: 'rgba(15, 23, 42, 0.6)',
                 border: '1px solid rgba(255, 255, 255, 0.05)',
                 borderRadius: '16px',
@@ -64,7 +68,8 @@ export const KingdomGrid: React.FC<KingdomGridProps> = ({ kingdoms, players, onO
                 transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '14px'
+                gap: '14px',
+                filter: isVacation ? 'grayscale(100%) opacity(0.55)' : 'none'
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = 'translateY(-4px)';
@@ -79,6 +84,40 @@ export const KingdomGrid: React.FC<KingdomGridProps> = ({ kingdoms, players, onO
                 e.currentTarget.style.boxShadow = 'none';
               }}
             >
+              {isVacation && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    zIndex: 10,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    pointerEvents: 'none',
+                    background: 'rgba(15, 23, 42, 0.25)'
+                  }}
+                >
+                  <div
+                    style={{
+                      transform: 'rotate(-14deg)',
+                      border: '3px dashed #fbbf24',
+                      background: 'rgba(15, 23, 42, 0.92)',
+                      color: '#fbbf24',
+                      padding: '10px 22px',
+                      borderRadius: '12px',
+                      textAlign: 'center',
+                      boxShadow: '0 8px 24px rgba(0,0,0,0.65)'
+                    }}
+                  >
+                    <div style={{ fontFamily: 'Space Grotesk', fontSize: '1.25rem', fontWeight: 900, letterSpacing: '0.1em' }}>
+                      🏖️ ON VACATION 🍹
+                    </div>
+                    <div style={{ fontSize: '0.7rem', fontWeight: 600, color: '#fde68a', marginTop: '2px', letterSpacing: '0.04em' }}>
+                      OUT OF OFFICE • TOUCHING GRASS
+                    </div>
+                  </div>
+                </div>
+              )}
               {/* Header: Rank + Kingdom Name + Badges */}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>

@@ -876,10 +876,10 @@
   {
     "server": "K57",
     "count": 24,
-    "avg_total": 4387,
-    "avg_archer": 1792,
+    "avg_total": 4383,
+    "avg_archer": 1788,
     "avg_cav": 1664,
-    "avg_siege": 931,
+    "avg_siege": 930,
     "tiers": {
       "total_pow": {
         "S++": 1,

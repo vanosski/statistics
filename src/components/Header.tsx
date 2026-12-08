@@ -3,7 +3,7 @@ import { Calendar, LogOut } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 
 export const Header: React.FC = () => {
-  const { session, isApproved, signOut } = useAuth();
+  const { session, isApproved, hasFullAccess, localDevFullAccess, signOut } = useAuth();
 
   return (
     <header
@@ -19,7 +19,25 @@ export const Header: React.FC = () => {
       }}
     >
       <div style={{ width: '100%', display: 'flex', justifyContent: 'flex-end', marginBottom: '-10px', zIndex: 10 }}>
-        {!isApproved ? (
+        {localDevFullAccess && (
+          <span
+            style={{
+              marginRight: '8px',
+              fontSize: '0.65rem',
+              fontWeight: 700,
+              letterSpacing: '0.06em',
+              textTransform: 'uppercase',
+              color: '#fdba74',
+              background: 'rgba(249, 115, 22, 0.12)',
+              border: '1px solid rgba(249, 115, 22, 0.35)',
+              padding: '5px 10px',
+              borderRadius: '8px'
+            }}
+          >
+            Local dev • full data
+          </span>
+        )}
+        {!hasFullAccess ? (
           <button
             onClick={() => window.location.hash = 'login'}
             style={{
@@ -41,7 +59,7 @@ export const Header: React.FC = () => {
             <LogOut size={14} style={{ transform: 'rotate(180deg)' }} />
             Login
           </button>
-        ) : session && (
+        ) : isApproved && session ? (
           <button
             onClick={signOut}
             style={{
@@ -62,7 +80,7 @@ export const Header: React.FC = () => {
             <LogOut size={14} />
             Sign Out
           </button>
-        )}
+        ) : null}
       </div>
 
       <h1

@@ -68,8 +68,7 @@ export const KingdomGrid: React.FC<KingdomGridProps> = ({ kingdoms, players, onO
                 transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '14px',
-                filter: isVacation ? 'grayscale(100%) opacity(0.55)' : 'none'
+                gap: '14px'
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = 'translateY(-4px)';
@@ -84,40 +83,15 @@ export const KingdomGrid: React.FC<KingdomGridProps> = ({ kingdoms, players, onO
                 e.currentTarget.style.boxShadow = 'none';
               }}
             >
-              {isVacation && (
-                <div
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    zIndex: 10,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    pointerEvents: 'none',
-                    background: 'rgba(15, 23, 42, 0.25)'
-                  }}
-                >
-                  <div
-                    style={{
-                      transform: 'rotate(-14deg)',
-                      border: '3px dashed #fbbf24',
-                      background: 'rgba(15, 23, 42, 0.92)',
-                      color: '#fbbf24',
-                      padding: '10px 22px',
-                      borderRadius: '12px',
-                      textAlign: 'center',
-                      boxShadow: '0 8px 24px rgba(0,0,0,0.65)'
-                    }}
-                  >
-                    <div style={{ fontFamily: 'Space Grotesk', fontSize: '1.25rem', fontWeight: 900, letterSpacing: '0.1em' }}>
-                      🏖️ ON VACATION 🍹
-                    </div>
-                    <div style={{ fontSize: '0.7rem', fontWeight: 600, color: '#fde68a', marginTop: '2px', letterSpacing: '0.04em' }}>
-                      OUT OF OFFICE • TOUCHING GRASS
-                    </div>
-                  </div>
-                </div>
-              )}
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '14px',
+                  filter: isVacation ? 'grayscale(100%)' : 'none',
+                  opacity: isVacation ? 0.55 : 1
+                }}
+              >
               {/* Header: Rank + Kingdom Name + Badges */}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
@@ -266,6 +240,54 @@ export const KingdomGrid: React.FC<KingdomGridProps> = ({ kingdoms, players, onO
               <div style={{ fontSize: '0.72rem', color: '#818cf8', fontWeight: 600, textAlign: 'right', display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '3px' }}>
                 Details & Full Roster ➔
               </div>
+              </div>
+
+              {isVacation && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    zIndex: 10,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    pointerEvents: 'none',
+                    background: 'rgba(15, 23, 42, 0.25)'
+                  }}
+                >
+                  <div
+                    style={{
+                      transform: 'rotate(-14deg)',
+                      border: '3px dashed #f97316',
+                      outline: '1px dashed #ef4444',
+                      outlineOffset: '3px',
+                      background: 'rgba(15, 23, 42, 0.92)',
+                      padding: '10px 22px',
+                      borderRadius: '12px',
+                      textAlign: 'center',
+                      boxShadow: '0 8px 24px rgba(0,0,0,0.65), 0 0 18px rgba(249, 115, 22, 0.45)'
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontFamily: 'Space Grotesk',
+                        fontSize: '1.25rem',
+                        fontWeight: 900,
+                        letterSpacing: '0.1em',
+                        textShadow: '0 0 12px rgba(239, 68, 68, 0.5)'
+                      }}
+                    >
+                      🏖️{' '}
+                      <span style={{ color: '#ef4444' }}>ON</span>{' '}
+                      <span style={{ color: '#f97316' }}>VACATION</span>{' '}
+                      🍹
+                    </div>
+                    <div style={{ fontSize: '0.7rem', fontWeight: 600, color: '#fdba74', marginTop: '2px', letterSpacing: '0.04em' }}>
+                      OUT OF OFFICE • TOUCHING GRASS
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           );
         })}

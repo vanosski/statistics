@@ -9,7 +9,7 @@ interface TopNavProps {
 }
 
 export const TopNav: React.FC<TopNavProps> = ({ currentView, onSelectView }) => {
-  const { isApproved } = useAuth();
+  const { hasFullAccess } = useAuth();
   const navRef = useRef<HTMLElement>(null);
   const activeBtnRef = useRef<HTMLButtonElement>(null);
 
@@ -101,7 +101,7 @@ export const TopNav: React.FC<TopNavProps> = ({ currentView, onSelectView }) => 
                 </span>
                 <span className="nav-tab-label-full">{tab.label}</span>
                 <span className="nav-tab-label-short">{tab.shortLabel}</span>
-                {!isApproved && tab.id === 'table' && (
+                {!hasFullAccess && tab.id === 'table' && (
                   <Lock size={11} style={{ color: '#fbbf24', marginLeft: '3px', opacity: 0.85 }} />
                 )}
               </button>

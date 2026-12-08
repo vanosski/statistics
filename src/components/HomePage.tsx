@@ -33,7 +33,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   onOpenPlayer,
   onOpenKingdom
 }) => {
-  const { isApproved } = useAuth();
+  const { hasFullAccess } = useAuth();
   // Top 5 Attackers
   const topAttackers = [...players].sort((a, b) => b.total_pow - a.total_pow).slice(0, 5);
   // Top 5 Guards
@@ -151,7 +151,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 color: '#fff'
               }}
             >
-              <Table size={16} /> Player Table {!isApproved && <Lock size={12} style={{ color: '#fbbf24', marginLeft: '4px' }} />}
+              <Table size={16} /> Player Table {!hasFullAccess && <Lock size={12} style={{ color: '#fbbf24', marginLeft: '4px' }} />}
             </button>
           </div>
         </div>

@@ -19,7 +19,7 @@ export const ComparisonSuite: React.FC<ComparisonSuiteProps> = ({
   onRemovePlayer,
   onClearAll
 }) => {
-  const { isApproved } = useAuth();
+  const { hasFullAccess } = useAuth();
   const [metric, setMetric] = useState<CompMetricType>('powers');
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -699,13 +699,13 @@ export const ComparisonSuite: React.FC<ComparisonSuiteProps> = ({
                       className={`btn-toggle ${metric === m ? 'active' : ''}`}
                       onClick={() => setMetric(m)}
                     >
-                      {m === 'powers' ? 'Powers' : m === 'guard_pool' ? (!isApproved ? '🔒 Guard' : 'Guard') : (!isApproved ? '🔒 DMG %' : 'DMG %')}
+                      {m === 'powers' ? 'Powers' : m === 'guard_pool' ? (!hasFullAccess ? '🔒 Guard' : 'Guard') : (!hasFullAccess ? '🔒 DMG %' : 'DMG %')}
                     </button>
                   ))}
                 </div>
               </div>
               <div style={{ height: '360px', position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-                {!isApproved && metric !== 'powers' ? (
+                {!hasFullAccess && metric !== 'powers' ? (
                   <div style={{ textAlign: 'center', color: 'var(--text-muted)' }}>
                     <Lock size={48} color="#f472b6" style={{ margin: '0 auto 12px auto', filter: 'drop-shadow(0 0 8px rgba(244,114,182,0.8))' }} />
                     <h3 style={{ color: '#fff', fontSize: '1.25rem', fontWeight: 800, marginBottom: '8px' }}>Advanced Charts Locked</h3>
@@ -734,7 +734,7 @@ export const ComparisonSuite: React.FC<ComparisonSuiteProps> = ({
           </div>
 
           {/* 3. Detailed Side-by-Side Matrix Table (Protected) */}
-          {isApproved ? (
+          {hasFullAccess ? (
             <div
               className="cyber-panel"
               style={{

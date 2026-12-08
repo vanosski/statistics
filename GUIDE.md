@@ -138,6 +138,11 @@ When player statistics are updated, run the following Python scripts in order:
     ```
     *This script reads the newly generated JSON and upserts the detailed player statistics into the `players_detailed` table in Supabase.*
 
+> **Pipeline invariants**
+> - `master_database.csv` uses **CRLF** line endings — preserve them, or diffs balloon (Python writes LF by default).
+> - The Supabase upsert (`on_conflict=name,server`) **never deletes**. Prune stale rows manually: `db_set - local_set`. All layers should agree (currently **623 players**).
+> - Full order: `build_json.py` → `sync_to_supabase.py` → `npm run build` → commit/push (only when asked).
+
 ---
 
 ## 5. API & Core Logic Reference
@@ -149,6 +154,12 @@ When player statistics are updated, run the following Python scripts in order:
 4.  **Distribution**: 
     *   `build_json.py` extracts summary data for the fast-loading React frontend (`src/data/players.json`).
     *   `sync_to_supabase.py` pushes the full detailed data to the Supabase PostgreSQL database for deeper queries.
+
+### Companion Spreadsheet (`~/Downloads/Last Land Data.xlsx`)
+- `Database` sheet: **45 columns, Archer before Cav**, quadratic `X² / Max` power formulas in columns D–I (`D = Sum(F:I)`, `E = sum(G:I)`).
+- Row 1 = header, **row 2 = `Theoretical Max`**, data rows 3+; AutoFilter spans exactly the data (`A1:AS{max_row}`).
+- **Sort-proofing**: the power formulas previously divided by absolute `$COL$2` references to the Theoretical Max row, so sorting that row away caused `#DIV/0!`. Those denominators are now **baked in as literal constants**, so reordering can never break them (verified value-identical). If the max row changes, the formulas must be re-baked.
+- `openpyxl` `delete_rows()` does **not** shift formula references — after any row deletion, regenerate D–I from the row-3 template via `openpyxl.formula.translate.Translator` and re-check column mapping.
 
 ### Primary Modules
 

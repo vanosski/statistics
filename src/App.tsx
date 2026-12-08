@@ -20,26 +20,36 @@ import { Footer } from './components/Footer';
 import { useAuth } from './contexts/AuthContext';
 import { Login } from './components/Login';
 
+function withDisambiguatedNames(playersList: Player[]): Player[] {
+  const seenNames = new Set<string>();
+  const duplicateNames = new Set<string>();
+  playersList.forEach((p) => {
+    if (seenNames.has(p.name)) duplicateNames.add(p.name);
+    seenNames.add(p.name);
+  });
+  return playersList.map((p) => ({
+    ...p,
+    name: duplicateNames.has(p.name) ? `${p.name} (${p.server})` : p.name
+  }));
+}
+
 export function App() {
-  const { session, loading, isApproved } = useAuth();
+  const { session, loading, isApproved, hasFullAccess, localDevFullAccess } = useAuth();
   
   const publicPlayersInitial = publicPlayersData as Player[];
   
-  const [players, setPlayers] = useState<Player[]>(() => {
-    const seenNames = new Set<string>();
-    const duplicateNames = new Set<string>();
-    publicPlayersInitial.forEach(p => {
-      if (seenNames.has(p.name)) duplicateNames.add(p.name);
-      seenNames.add(p.name);
-    });
-    return publicPlayersInitial.map(p => ({
-      ...p,
-      name: duplicateNames.has(p.name) ? `${p.name} (${p.server})` : p.name
-    }));
-  });
+  const [players, setPlayers] = useState<Player[]>(() => withDisambiguatedNames(publicPlayersInitial));
 
   useEffect(() => {
     const fetchDetailedPlayers = async () => {
+      if (!hasFullAccess) return;
+
+      if (import.meta.env.DEV && localDevFullAccess && !isApproved) {
+        const { default: fullPlayers } = await import('./data/players.json');
+        setPlayers(withDisambiguatedNames(fullPlayers as Player[]));
+        return;
+      }
+
       if (!isApproved) return;
       
       try {
@@ -55,26 +65,14 @@ export function App() {
           return { ...sum, ...det };
         });
 
-        const seenNames = new Set<string>();
-        const duplicateNames = new Set<string>();
-        merged.forEach(p => {
-          if (seenNames.has(p.name)) duplicateNames.add(p.name);
-          seenNames.add(p.name);
-        });
-        
-        const finalPlayers = merged.map(p => ({
-          ...p,
-          name: duplicateNames.has(p.name) ? `${p.name} (${p.server})` : p.name
-        }));
-
-        setPlayers(finalPlayers as Player[]);
+        setPlayers(withDisambiguatedNames(merged as Player[]));
       } catch (err) {
         console.error("Error fetching detailed players from Supabase:", err);
       }
     };
 
     fetchDetailedPlayers();
-  }, [isApproved]);
+  }, [hasFullAccess, isApproved, localDevFullAccess]);
 
   const kingdoms = kingdomsData as KingdomSummary[];
 
@@ -90,7 +88,7 @@ export function App() {
       const hash = window.location.hash.replace('#', '');
       const validViews = ['home', 'graphs', 'kingdoms', 'compare', 'table', 'login', 'privacy', 'terms', 'simulator', 'civilwar', 'rally5678'];
       if (validViews.includes(hash)) {
-        if (!isApproved && ['table', 'rally5678'].includes(hash)) {
+        if (!hasFullAccess && ['table', 'rally5678'].includes(hash)) {
           setCurrentView('login');
           window.location.hash = 'login';
           return;
@@ -103,35 +101,35 @@ export function App() {
     handleHash();
     window.addEventListener('hashchange', handleHash);
     return () => window.removeEventListener('hashchange', handleHash);
-  }, [isApproved]);
+  }, [hasFullAccess]);
 
   // If user is logged in with Google but NOT approved yet, send them to the approval request screen
   useEffect(() => {
-    if (!loading && session && !isApproved) {
+    if (!loading && session && !hasFullAccess) {
       if (currentView !== 'privacy' && currentView !== 'terms') {
         setCurrentView('login');
         window.location.hash = 'login';
       }
     }
-  }, [loading, session, isApproved, currentView]);
+  }, [loading, session, hasFullAccess, currentView]);
 
   // If user is guest/unapproved and tries to go to table or secret routes, redirect to login
   useEffect(() => {
-    if (!loading && !isApproved && ['table', 'rally5678'].includes(currentView)) {
+    if (!loading && !hasFullAccess && ['table', 'rally5678'].includes(currentView)) {
       setCurrentView('login');
       window.location.hash = 'login';
     }
-  }, [loading, isApproved, currentView]);
+  }, [loading, hasFullAccess, currentView]);
 
   // Auto-redirect out of login screen when approved
   useEffect(() => {
-    if (isApproved && ['login', 'privacy', 'terms'].includes(currentView)) {
+    if (hasFullAccess && ['login', 'privacy', 'terms'].includes(currentView)) {
       window.location.hash = 'home';
     }
-  }, [isApproved, currentView]);
+  }, [hasFullAccess, currentView]);
 
   const navigateTo = (view: ViewMode) => {
-    if (!isApproved && ['table', 'rally5678'].includes(view)) {
+    if (!hasFullAccess && ['table', 'rally5678'].includes(view)) {
       window.location.hash = 'login';
       return;
     }
@@ -201,7 +199,7 @@ export function App() {
   };
 
   const handleOpenKdModal = (server: string | null) => {
-    if (!isApproved && server !== null) {
+    if (!hasFullAccess && server !== null) {
       drillDownTo('login');
       return;
     }
@@ -209,7 +207,7 @@ export function App() {
   };
 
   const handleOpenPlayerModal = (name: string | null) => {
-    if (!isApproved && name !== null) {
+    if (!hasFullAccess && name !== null) {
       drillDownTo('login');
       return;
     }
@@ -266,7 +264,7 @@ export function App() {
 
       {/* 4. Complete Player Table View */}
       {currentView === 'table' && (
-        isApproved ? (
+        hasFullAccess ? (
           <PlayerTable
             players={players}
             selectedPlayerNames={selectedPlayerNames}

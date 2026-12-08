@@ -94,8 +94,8 @@
   {
     "server": "K159",
     "count": 25,
-    "avg_total": 4625,
-    "avg_archer": 2275,
+    "avg_total": 4622,
+    "avg_archer": 2273,
     "avg_cav": 1477,
     "avg_siege": 872,
     "tiers": {

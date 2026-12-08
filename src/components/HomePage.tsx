@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import type { KingdomSummary, Player, ViewMode } from '../types/stats';
 import {
   Swords,
@@ -10,13 +10,136 @@ import {
   Award,
   ChevronRight,
   Crosshair,
-  Sparkles,
   Users,
-  Lock
+  Lock,
+  LayoutGrid
 } from 'lucide-react';
-
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Tooltip,
+  Legend
+} from 'chart.js';
+import { Bar } from 'react-chartjs-2';
 import { getRankedKingdoms } from '../utils/kingdomRanking';
 import { useAuth } from '../contexts/AuthContext';
+
+ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
+
+type AttackMetric = 'total_pow' | 'archer_pow' | 'cav_pow' | 'siege_pow';
+
+function rankMedalColor(idx: number): string {
+  if (idx === 0) return '#fbbf24';
+  if (idx === 1) return '#cbd5e1';
+  if (idx === 2) return '#b45309';
+  return '#64748b';
+}
+
+function buildPowerHistogram(players: Player[], metric: AttackMetric, binCount = 16) {
+  const values = players.map((p) => p[metric]).filter((v) => v > 0);
+  if (!values.length) return { labels: [] as string[], counts: [] as number[] };
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const span = Math.max(max - min, 1);
+  const step = span / binCount;
+  const counts = new Array(binCount).fill(0);
+  values.forEach((v) => {
+    let idx = Math.floor((v - min) / step);
+    if (idx >= binCount) idx = binCount - 1;
+    counts[idx]++;
+  });
+  const labels = counts.map((_, i) => {
+    const lo = Math.round(min + i * step);
+    return lo.toLocaleString();
+  });
+  return { labels, counts };
+}
+
+interface TopFiveWidgetProps {
+  title: string;
+  subtitle: string;
+  icon: React.ReactNode;
+  accent: string;
+  rows: Player[];
+  value: (p: Player) => number;
+  tierLabel?: (p: Player) => { text: string; color: string } | null;
+  showWoc?: boolean;
+  onOpenPlayer: (name: string) => void;
+}
+
+const TopFiveWidget: React.FC<TopFiveWidgetProps> = ({
+  title,
+  subtitle,
+  icon,
+  accent,
+  rows,
+  value,
+  tierLabel,
+  showWoc,
+  onOpenPlayer
+}) => (
+  <div className="cyber-panel" style={{ padding: '16px', minHeight: '100%' }}>
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '12px', gap: '8px' }}>
+      <h3 style={{ fontSize: '0.95rem', fontWeight: 800, color: '#fff', display: 'flex', alignItems: 'center', gap: '8px', margin: 0 }}>
+        {icon} {title}
+      </h3>
+      <span style={{ fontSize: '0.68rem', color: accent, fontWeight: 700, whiteSpace: 'nowrap' }}>{subtitle}</span>
+    </div>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+      {rows.map((p, idx) => {
+        const tier = tierLabel?.(p);
+        return (
+          <div
+            key={`${p.server}-${p.name}`}
+            onClick={() => onOpenPlayer(p.name)}
+            className="home-top5-row"
+            style={{
+              background: 'rgba(15, 23, 42, 0.7)',
+              border: '1px solid rgba(255, 255, 255, 0.05)',
+              borderRadius: '8px',
+              padding: '8px 10px',
+              cursor: 'pointer',
+              transition: 'all 0.15s ease'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = `${accent}22`;
+              e.currentTarget.style.borderColor = `${accent}88`;
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = 'rgba(15, 23, 42, 0.7)';
+              e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.05)';
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+              <span style={{ fontFamily: 'Space Grotesk', fontWeight: 800, fontSize: '0.8rem', color: rankMedalColor(idx), width: '18px', flexShrink: 0 }}>
+                #{idx + 1}
+              </span>
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontWeight: 700, color: '#fff', fontSize: '0.82rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  {p.name}
+                  {showWoc && p.is_woc_leader && (
+                    <Shield size={11} color="#10b981" style={{ display: 'inline', marginLeft: '4px', verticalAlign: 'middle' }} />
+                  )}
+                </div>
+                <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{p.server}</div>
+              </div>
+            </div>
+            <div className="home-top5-row-stats" style={{ textAlign: 'right', flexShrink: 0 }}>
+              <div style={{ fontSize: '0.9rem', fontWeight: 800, color: accent, fontFamily: 'Space Grotesk' }}>{value(p).toLocaleString()}</div>
+              {tier && (
+                <span className="tier-pill" style={{ background: tier.color, fontSize: '0.58rem' }}>
+                  Tier {tier.text}
+                </span>
+              )}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+);
 
 interface HomePageProps {
   kingdoms: KingdomSummary[];
@@ -34,14 +157,46 @@ export const HomePage: React.FC<HomePageProps> = ({
   onOpenKingdom
 }) => {
   const { hasFullAccess } = useAuth();
-  // Top 5 Attackers
-  const topAttackers = [...players].sort((a, b) => b.total_pow - a.total_pow).slice(0, 5);
-  // Top 5 Guards
-  const topGuards = [...players].sort((a, b) => b.dgp - a.dgp).slice(0, 5);
-  // Top 5 Lethal Hit Rate
-  const topLethal = [...players].sort((a, b) => b.lethal - a.lethal).slice(0, 5);
-  // Top 5 Archer Specialists
-  const topArchers = [...players].sort((a, b) => b.archer_pow - a.archer_pow).slice(0, 5);
+
+  const topTotal = useMemo(() => [...players].sort((a, b) => b.total_pow - a.total_pow).slice(0, 5), [players]);
+  const topArcher = useMemo(() => [...players].sort((a, b) => b.archer_pow - a.archer_pow).slice(0, 5), [players]);
+  const topCav = useMemo(() => [...players].sort((a, b) => b.cav_pow - a.cav_pow).slice(0, 5), [players]);
+  const topSiege = useMemo(() => [...players].sort((a, b) => b.siege_pow - a.siege_pow).slice(0, 5), [players]);
+  const topGuards = useMemo(() => [...players].sort((a, b) => b.dgp - a.dgp).slice(0, 5), [players]);
+
+  const [distMetric, setDistMetric] = useState<AttackMetric>('total_pow');
+  const [chartCompact, setChartCompact] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 640px)');
+    const onChange = () => setChartCompact(mq.matches);
+    onChange();
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const histogram = useMemo(
+    () => buildPowerHistogram(players, distMetric, chartCompact ? 10 : 16),
+    [players, distMetric, chartCompact]
+  );
+  const distChartData = useMemo(
+    () => ({
+      labels: histogram.labels,
+      datasets: [
+        {
+          label: 'Players',
+          data: histogram.counts,
+          backgroundColor: 'rgba(99, 102, 241, 0.55)',
+          borderColor: 'rgba(129, 140, 248, 0.9)',
+          borderWidth: 1,
+          borderRadius: 4
+        }
+      ]
+    }),
+    [histogram]
+  );
 
   const rankedKingdoms = getRankedKingdoms(kingdoms, players);
 
@@ -50,534 +205,196 @@ export const HomePage: React.FC<HomePageProps> = ({
   const sPlusPlusCount = players.filter((p) => p.total_pow_tier === 'S++').length;
   const sPlusCount = players.filter((p) => p.total_pow_tier === 'S+').length;
 
-  // Global Stat Calculations
-  const highestPowerPlayer = topAttackers[0];
-  const highestGuardPlayer = topGuards[0];
-  const highestLethalPlayer = topLethal[0];
+  const distMetricLabels: Record<AttackMetric, string> = {
+    total_pow: 'Total Attack Power',
+    archer_pow: 'Archer Power',
+    cav_pow: 'Cavalry Power',
+    siege_pow: 'Siege Power'
+  };
 
   return (
-    <div style={{ width: '100%', maxWidth: '1400px', marginBottom: '40px' }} className="animate-fade-in">
-      {/* 1. Hero Spotlight & Strategic Quick-Actions */}
-      <div
-        className="cyber-panel"
-        style={{
-          padding: '28px 24px',
-          marginBottom: '28px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '22px',
-          border: '1px solid rgba(99, 102, 241, 0.4)',
-          background: 'linear-gradient(135deg, rgba(20, 29, 53, 0.9) 0%, rgba(10, 15, 28, 0.98) 100%)',
-          boxShadow: '0 20px 50px -15px rgba(0,0,0,0.85), 0 0 35px rgba(99, 102, 241, 0.2)'
-        }}
-      >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px' }}>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-              <span className="badge" style={{ background: 'rgba(99, 102, 241, 0.2)', border: '1px solid #818cf8', color: '#c7d2fe' }}>
-                <Sparkles size={12} style={{ display: 'inline', marginRight: '4px' }} /> Strategic Analytics
-              </span>
-              <span style={{ fontSize: '0.78rem', color: '#10b981', fontWeight: 600 }}>
-                ● {totalKingdoms} Kingdoms Loaded ({totalPlayers} Players)
-              </span>
-            </div>
-            <h2
-              style={{
-                fontSize: 'clamp(1.4rem, 3.5vw, 2rem)',
-                fontWeight: 800,
-                color: '#fff',
-                lineHeight: 1.2,
-                marginBottom: '8px',
-                fontFamily: 'Space Grotesk, sans-serif'
-              }}
-            >
-              Kingdom Analytics & Command Center
-            </h2>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', maxWidth: '650px', lineHeight: 1.5 }}>
-              Comprehensive performance intelligence across all active kingdoms. Monitor Attack, HP, Defense, Damage multipliers, and Fortress WOC Guard scaling.
-            </p>
+    <div className="animate-fade-in home-page-root">
+      <section className="cyber-panel home-hero-panel home-hero-electric">
+        <div className="home-hero-stats">
+          <div className="home-stat-tile home-stat-violet">
+            <LayoutGrid size={22} strokeWidth={2.25} />
+            <span className="home-stat-num">{totalKingdoms}</span>
+            <span className="home-stat-lbl">Kingdoms</span>
           </div>
-
-          {/* Quick Action Navigation CTAs */}
-          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-            <button
-              onClick={() => onNavigate('compare')}
-              className="btn-toggle active"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '10px 18px',
-                borderRadius: '10px',
-                fontSize: '0.85rem',
-                fontWeight: 700,
-                background: 'linear-gradient(135deg, #6366f1, #ec4899)',
-                boxShadow: '0 0 20px rgba(99, 102, 241, 0.4)'
-              }}
-            >
-              <Swords size={16} /> Compare Players
-            </button>
-            <button
-              onClick={() => onNavigate('kingdoms')}
-              className="btn-toggle"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '10px 18px',
-                borderRadius: '10px',
-                fontSize: '0.85rem',
-                fontWeight: 700,
-                background: 'rgba(30, 41, 59, 0.8)',
-                border: '1px solid rgba(99, 102, 241, 0.4)',
-                color: '#fff'
-              }}
-            >
-              <Crown size={16} /> Kingdom Cards
-            </button>
-            <button
-              onClick={() => onNavigate('table')}
-              className="btn-toggle"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '10px 18px',
-                borderRadius: '10px',
-                fontSize: '0.85rem',
-                fontWeight: 700,
-                background: 'rgba(30, 41, 59, 0.8)',
-                border: '1px solid rgba(99, 102, 241, 0.4)',
-                color: '#fff'
-              }}
-            >
-              <Table size={16} /> Player Table {!hasFullAccess && <Lock size={12} style={{ color: '#fbbf24', marginLeft: '4px' }} />}
-            </button>
+          <div className="home-stat-tile home-stat-indigo">
+            <Users size={22} strokeWidth={2.25} />
+            <span className="home-stat-num">{totalPlayers}</span>
+            <span className="home-stat-lbl">Players</span>
+          </div>
+          <div className="home-stat-tile home-stat-red">
+            <Flame size={22} strokeWidth={2.25} />
+            <span className="home-stat-num">{sPlusPlusCount}</span>
+            <span className="home-stat-lbl">S++ tier</span>
+          </div>
+          <div className="home-stat-tile home-stat-gold">
+            <Award size={22} strokeWidth={2.25} />
+            <span className="home-stat-num">{sPlusCount}</span>
+            <span className="home-stat-lbl">S+ tier</span>
+          </div>
+          <div className="home-stat-tile home-stat-green">
+            <Crown size={22} strokeWidth={2.25} />
+            <span className="home-stat-num home-stat-kd">{rankedKingdoms[0]?.server || 'N/A'}</span>
+            <span className="home-stat-lbl">Rank #1 KD</span>
           </div>
         </div>
 
-        {/* 4 Stat KPI Highlight Cards */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px' }}>
-          <div
-            style={{
-              background: 'rgba(10, 15, 28, 0.75)',
-              border: '1px solid rgba(99, 102, 241, 0.3)',
-              borderRadius: '12px',
-              padding: '14px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '12px'
-            }}
-          >
-            <div style={{ background: 'rgba(99, 102, 241, 0.15)', padding: '10px', borderRadius: '10px', color: '#818cf8' }}>
-              <Users size={22} />
-            </div>
-            <div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600 }}>Total Tracked</div>
-              <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#fff', fontFamily: 'Space Grotesk, sans-serif' }}>
-                {totalPlayers} Players
-              </div>
-            </div>
-          </div>
-
-          <div
-            style={{
-              background: 'rgba(10, 15, 28, 0.75)',
-              border: '1px solid rgba(239, 68, 68, 0.3)',
-              borderRadius: '12px',
-              padding: '14px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '12px'
-            }}
-          >
-            <div style={{ background: 'rgba(239, 68, 68, 0.15)', padding: '10px', borderRadius: '10px', color: '#f87171' }}>
-              <Flame size={22} />
-            </div>
-            <div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600 }}>Apex S++ Tier</div>
-              <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#ef4444', fontFamily: 'Space Grotesk, sans-serif' }}>
-                {sPlusPlusCount} Champions
-              </div>
-            </div>
-          </div>
-
-          <div
-            style={{
-              background: 'rgba(10, 15, 28, 0.75)',
-              border: '1px solid rgba(245, 158, 11, 0.3)',
-              borderRadius: '12px',
-              padding: '14px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '12px'
-            }}
-          >
-            <div style={{ background: 'rgba(245, 158, 11, 0.15)', padding: '10px', borderRadius: '10px', color: '#fbbf24' }}>
-              <Award size={22} />
-            </div>
-            <div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600 }}>Elite S+ Tier</div>
-              <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#f59e0b', fontFamily: 'Space Grotesk, sans-serif' }}>
-                {sPlusCount} Players
-              </div>
-            </div>
-          </div>
-
-          <div
-            style={{
-              background: 'rgba(10, 15, 28, 0.75)',
-              border: '1px solid rgba(16, 185, 129, 0.3)',
-              borderRadius: '12px',
-              padding: '14px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '12px'
-            }}
-          >
-            <div style={{ background: 'rgba(16, 185, 129, 0.15)', padding: '10px', borderRadius: '10px', color: '#34d399' }}>
-              <Crown size={22} />
-            </div>
-            <div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600 }}>#1 Kingdom</div>
-              <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#10b981', fontFamily: 'Space Grotesk, sans-serif' }}>
-                {rankedKingdoms[0]?.server || 'K54'}
-              </div>
-            </div>
-          </div>
+        <div className="home-hero-actions">
+          <button type="button" onClick={() => onNavigate('compare')} className="home-hero-btn home-hero-btn-primary">
+            <Swords size={17} /> Compare
+          </button>
+          <button type="button" onClick={() => onNavigate('kingdoms')} className="home-hero-btn">
+            <Crown size={17} /> Kingdoms
+          </button>
+          <button type="button" onClick={() => onNavigate('table')} className="home-hero-btn">
+            <Table size={17} /> Table
+            {!hasFullAccess && <Lock size={12} style={{ color: '#fbbf24', marginLeft: '2px' }} />}
+          </button>
         </div>
-      </div>
+      </section>
 
-      {/* 2. Hall of Fame / MVP Feature Spotlight Cards */}
-      <div style={{ marginBottom: '28px' }}>
+      {/* 2. Attack power top 5 widgets */}
+      <div style={{ marginBottom: '20px' }}>
         <div className="section-title">
-          <span style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-            <Award size={20} color="#fbbf24" /> Hall of Fame // Individual Standouts
+          <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <Flame size={18} color="#f43f5e" /> Top 5 Attack Power
           </span>
-          <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 'normal' }}>
-            Click any standout to view full profile
-          </span>
+          <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 'normal' }}>Click a row for profile</span>
         </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
-          {/* MVP 1: Highest Total Attack Power */}
-          {highestPowerPlayer && (
-            <div
-              className="cyber-panel"
-              onClick={() => onOpenPlayer(highestPowerPlayer.name)}
-              style={{
-                padding: '18px 20px',
-                cursor: 'pointer',
-                transition: 'all 0.2s ease',
-                border: '1px solid rgba(239, 68, 68, 0.4)',
-                background: 'linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(239, 68, 68, 0.08) 100%)'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-3px)';
-                e.currentTarget.style.borderColor = '#ef4444';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.borderColor = 'rgba(239, 68, 68, 0.4)';
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                <span className="badge" style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#f87171', border: '1px solid rgba(239, 68, 68, 0.4)' }}>
-                  <Crown size={16} color="#fbbf24" style={{ filter: 'drop-shadow(0 0 5px rgba(251,191,36,0.6))' }} /> Highest Total Attack Power
-                </span>
-                <span className="badge">{highestPowerPlayer.server}</span>
-              </div>
-              <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fff', marginBottom: '4px' }}>
-                {highestPowerPlayer.name}
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Total Attack Power:</span>
-                <span style={{ fontSize: '1.3rem', fontWeight: 900, color: '#f87171', fontFamily: 'Space Grotesk, sans-serif' }}>
-                  {highestPowerPlayer.total_pow.toLocaleString()}
-                </span>
-              </div>
-            </div>
-          )}
-
-          {/* MVP 2: Strongest WOC Fortress Guard */}
-          {highestGuardPlayer && (
-            <div
-              className="cyber-panel"
-              onClick={() => onOpenPlayer(highestGuardPlayer.name)}
-              style={{
-                padding: '18px 20px',
-                cursor: 'pointer',
-                transition: 'all 0.2s ease',
-                border: '1px solid rgba(16, 185, 129, 0.4)',
-                background: 'linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(16, 185, 129, 0.08) 100%)'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-3px)';
-                e.currentTarget.style.borderColor = '#10b981';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.borderColor = 'rgba(16, 185, 129, 0.4)';
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                <span className="badge" style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#34d399', border: '1px solid rgba(16, 185, 129, 0.4)' }}>
-                  <Shield size={16} color="#10b981" style={{ filter: 'drop-shadow(0 0 5px rgba(16,185,129,0.6))' }} /> Strongest WOC Guard
-                </span>
-                <span className="badge">{highestGuardPlayer.server}</span>
-              </div>
-              <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fff', marginBottom: '4px' }}>
-                {highestGuardPlayer.name}
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Fortress Guard Pool:</span>
-                <span style={{ fontSize: '1.3rem', fontWeight: 900, color: '#34d399', fontFamily: 'Space Grotesk, sans-serif' }}>
-                  +{highestGuardPlayer.dgp.toLocaleString()}
-                </span>
-              </div>
-            </div>
-          )}
-
-          {/* MVP 3: Highest Lethal Hit Rate */}
-          {highestLethalPlayer && (
-            <div
-              className="cyber-panel"
-              onClick={() => onOpenPlayer(highestLethalPlayer.name)}
-              style={{
-                padding: '18px 20px',
-                cursor: 'pointer',
-                transition: 'all 0.2s ease',
-                border: '1px solid rgba(236, 72, 153, 0.4)',
-                background: 'linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(236, 72, 153, 0.08) 100%)'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-3px)';
-                e.currentTarget.style.borderColor = '#ec4899';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.borderColor = 'rgba(236, 72, 153, 0.4)';
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                <span className="badge" style={{ background: 'rgba(236, 72, 153, 0.15)', color: '#f472b6', border: '1px solid rgba(236, 72, 153, 0.4)' }}>
-                  <Crosshair size={16} color="#ef4444" style={{ filter: 'drop-shadow(0 0 5px rgba(239,68,68,0.6))' }} /> Highest Lethal Hit Rate
-                </span>
-                <span className="badge">{highestLethalPlayer.server}</span>
-              </div>
-              <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fff', marginBottom: '4px' }}>
-                {highestLethalPlayer.name}
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Lethal Hit Chance:</span>
-                <span style={{ fontSize: '1.3rem', fontWeight: 900, color: '#f472b6', fontFamily: 'Space Grotesk, sans-serif' }}>
-                  {highestLethalPlayer.lethal}%
-                </span>
-              </div>
-            </div>
-          )}
+        <div className="home-attack-grid">
+          <TopFiveWidget
+            title="Total Attack"
+            subtitle="Overall"
+            icon={<Flame size={16} color="#f87171" />}
+            accent="#a5b4fc"
+            rows={topTotal}
+            value={(p) => p.total_pow}
+            tierLabel={(p) => ({ text: p.total_pow_tier, color: p.total_pow_color })}
+            onOpenPlayer={onOpenPlayer}
+          />
+          <TopFiveWidget
+            title="Archer"
+            subtitle="Archer pow"
+            icon={<Crosshair size={16} color="#22d3ee" />}
+            accent="#22d3ee"
+            rows={topArcher}
+            value={(p) => p.archer_pow}
+            tierLabel={(p) => ({ text: p.archer_pow_tier, color: p.archer_pow_color })}
+            onOpenPlayer={onOpenPlayer}
+          />
+          <TopFiveWidget
+            title="Cavalry"
+            subtitle="Cav pow"
+            icon={<Swords size={16} color="#a78bfa" />}
+            accent="#a78bfa"
+            rows={topCav}
+            value={(p) => p.cav_pow}
+            tierLabel={(p) => ({ text: p.cav_pow_tier, color: p.cav_pow_color })}
+            onOpenPlayer={onOpenPlayer}
+          />
+          <TopFiveWidget
+            title="Siege"
+            subtitle="Siege pow"
+            icon={<BarChart2 size={16} color="#fbbf24" />}
+            accent="#fbbf24"
+            rows={topSiege}
+            value={(p) => p.siege_pow}
+            tierLabel={(p) => ({ text: p.siege_pow_tier, color: p.siege_pow_color })}
+            onOpenPlayer={onOpenPlayer}
+          />
         </div>
       </div>
 
-      {/* 3. Top Standings Split: Apex Attackers, Fortress Guards, Archer & Cav Specialists */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px', marginBottom: '28px' }}>
-        {/* Apex Attackers */}
-        <div className="cyber-panel" style={{ padding: '20px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-            <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#fff', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Flame size={18} color="#f43f5e" /> Top Attack Power Leaders
-            </h3>
-            <span style={{ fontSize: '0.75rem', color: '#818cf8', cursor: 'pointer', fontWeight: 600 }} onClick={() => onNavigate('table')}>
-              View All ➔
-            </span>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            {topAttackers.map((p, idx) => (
-              <div
-                key={p.name}
-                onClick={() => onOpenPlayer(p.name)}
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  background: 'rgba(15, 23, 42, 0.7)',
-                  border: '1px solid rgba(255, 255, 255, 0.05)',
-                  borderRadius: '10px',
-                  padding: '9px 12px',
-                  cursor: 'pointer',
-                  transition: 'all 0.15s ease'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = 'rgba(99, 102, 241, 0.2)';
-                  e.currentTarget.style.borderColor = 'rgba(99, 102, 241, 0.5)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'rgba(15, 23, 42, 0.7)';
-                  e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.05)';
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <span
-                    style={{
-                      fontFamily: 'Space Grotesk, sans-serif',
-                      fontWeight: 800,
-                      fontSize: '0.85rem',
-                      color: idx === 0 ? '#fbbf24' : idx === 1 ? '#cbd5e1' : idx === 2 ? '#b45309' : '#64748b',
-                      width: '20px'
-                    }}
-                  >
-                    #{idx + 1}
-                  </span>
-                  <div>
-                    <div style={{ fontWeight: 700, color: '#fff', fontSize: '0.88rem' }}>{p.name}</div>
-                    <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{p.server}</div>
-                  </div>
-                </div>
-
-                <div style={{ textAlign: 'right' }}>
-                  <div style={{ fontSize: '0.95rem', fontWeight: 800, color: '#a5b4fc', fontFamily: 'Space Grotesk, sans-serif' }}>
-                    {p.total_pow.toLocaleString()}
-                  </div>
-                  <span className="tier-pill" style={{ background: p.total_pow_color, fontSize: '0.62rem' }}>
-                    Tier {p.total_pow_tier}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
+      {/* 3. Fortress guards */}
+      <div style={{ marginBottom: '20px' }}>
+        <div className="section-title">
+          <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <Shield size={18} color="#10b981" /> Top 5 WOC Guards
+          </span>
         </div>
-
-        {/* Fortress Guards */}
-        <div className="cyber-panel" style={{ padding: '20px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-            <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#fff', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Shield size={18} color="#10b981" /> Top Fortress Guards (WOC)
-            </h3>
-            <span style={{ fontSize: '0.72rem', color: '#10b981', fontWeight: 600 }}>Pure Defense</span>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            {topGuards.map((p, idx) => (
-              <div
-                key={p.name}
-                onClick={() => onOpenPlayer(p.name)}
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  background: 'rgba(15, 23, 42, 0.7)',
-                  border: '1px solid rgba(255, 255, 255, 0.05)',
-                  borderRadius: '10px',
-                  padding: '9px 12px',
-                  cursor: 'pointer',
-                  transition: 'all 0.15s ease'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = 'rgba(16, 185, 129, 0.18)';
-                  e.currentTarget.style.borderColor = 'rgba(16, 185, 129, 0.5)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'rgba(15, 23, 42, 0.7)';
-                  e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.05)';
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <span
-                    style={{
-                      fontFamily: 'Space Grotesk, sans-serif',
-                      fontWeight: 800,
-                      fontSize: '0.85rem',
-                      color: idx === 0 ? '#fbbf24' : idx === 1 ? '#cbd5e1' : idx === 2 ? '#b45309' : '#64748b',
-                      width: '20px'
-                    }}
-                  >
-                    #{idx + 1}
-                  </span>
-                  <div>
-                    <div style={{ fontWeight: 700, color: '#fff', fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      {p.name} {p.is_woc_leader && <Shield size={12} color="#10b981" style={{ marginLeft: '6px', marginBottom: '-2px', filter: 'drop-shadow(0 0 4px rgba(16,185,129,0.8))' }} />}
-                    </div>
-                    <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{p.server}</div>
-                  </div>
-                </div>
-
-                <div style={{ textAlign: 'right' }}>
-                  <div style={{ fontSize: '0.95rem', fontWeight: 800, color: '#34d399', fontFamily: 'Space Grotesk, sans-serif' }}>
-                    +{p.dgp.toLocaleString()}
-                  </div>
-                  <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>Guard Pwr</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Top Archer Specialists */}
-        <div className="cyber-panel" style={{ padding: '20px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-            <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#fff', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Crosshair size={18} color="#06b6d4" /> Top Archer Specialists
-            </h3>
-            <span style={{ fontSize: '0.72rem', color: '#06b6d4', fontWeight: 600 }}>Archer Atk Pwr</span>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            {topArchers.map((p, idx) => (
-              <div
-                key={p.name}
-                onClick={() => onOpenPlayer(p.name)}
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  background: 'rgba(15, 23, 42, 0.7)',
-                  border: '1px solid rgba(255, 255, 255, 0.05)',
-                  borderRadius: '10px',
-                  padding: '9px 12px',
-                  cursor: 'pointer',
-                  transition: 'all 0.15s ease'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = 'rgba(6, 182, 212, 0.18)';
-                  e.currentTarget.style.borderColor = 'rgba(6, 182, 212, 0.5)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'rgba(15, 23, 42, 0.7)';
-                  e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.05)';
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <span
-                    style={{
-                      fontFamily: 'Space Grotesk, sans-serif',
-                      fontWeight: 800,
-                      fontSize: '0.85rem',
-                      color: idx === 0 ? '#fbbf24' : idx === 1 ? '#cbd5e1' : idx === 2 ? '#b45309' : '#64748b',
-                      width: '20px'
-                    }}
-                  >
-                    #{idx + 1}
-                  </span>
-                  <div>
-                    <div style={{ fontWeight: 700, color: '#fff', fontSize: '0.88rem' }}>{p.name}</div>
-                    <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{p.server}</div>
-                  </div>
-                </div>
-
-                <div style={{ textAlign: 'right' }}>
-                  <div style={{ fontSize: '0.95rem', fontWeight: 800, color: '#22d3ee', fontFamily: 'Space Grotesk, sans-serif' }}>
-                    {p.archer_pow.toLocaleString()}
-                  </div>
-                  <span className="tier-pill" style={{ background: p.archer_pow_color, fontSize: '0.62rem' }}>
-                    Tier {p.archer_pow_tier}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
+        <div className="home-guards-grid">
+          <TopFiveWidget
+            title="Fortress Guard (DGP)"
+            subtitle="Defense pool"
+            icon={<Shield size={16} color="#34d399" />}
+            accent="#34d399"
+            rows={topGuards}
+            value={(p) => p.dgp}
+            showWoc
+            onOpenPlayer={onOpenPlayer}
+          />
         </div>
       </div>
+
+      {import.meta.env.DEV && (
+        <div className="cyber-panel home-dist-panel" style={{ padding: '18px', marginBottom: '24px' }}>
+          <div className="home-dist-header">
+            <div>
+              <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: '#fff', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <BarChart2 size={18} color="#818cf8" /> Power distribution (all players)
+              </h3>
+              <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Local dev preview: player count per power band</span>
+            </div>
+            <div className="home-dist-tabs">
+              {(['total_pow', 'archer_pow', 'cav_pow', 'siege_pow'] as AttackMetric[]).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  className={`home-dist-tab${distMetric === m ? ' active' : ''}`}
+                  onClick={() => setDistMetric(m)}
+                >
+                  {distMetricLabels[m].replace(' Power', '').replace(' Attack', '')}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="home-dist-chart-wrap">
+            <Bar
+              data={distChartData}
+              options={{
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                  legend: { display: false },
+                  tooltip: {
+                    callbacks: {
+                      title: (items) => `${distMetricLabels[distMetric]} ≥ ${items[0]?.label ?? ''}`
+                    }
+                  }
+                },
+                scales: {
+                  x: {
+                    ticks: {
+                      color: '#64748b',
+                      maxRotation: chartCompact ? 0 : 40,
+                      minRotation: chartCompact ? 0 : 40,
+                      font: { size: chartCompact ? 8 : 9 },
+                      autoSkip: true,
+                      maxTicksLimit: chartCompact ? 8 : 14
+                    },
+                    grid: { color: 'rgba(255,255,255,0.04)' }
+                  },
+                  y: {
+                    beginAtZero: true,
+                    ticks: { color: '#64748b', precision: 0 },
+                    grid: { color: 'rgba(255,255,255,0.06)' },
+                    title: {
+                      display: !chartCompact,
+                      text: 'Player count',
+                      color: '#94a3b8',
+                      font: { size: 11 }
+                    }
+                  }
+                }
+              }}
+            />
+          </div>
+        </div>
+      )}
 
       {/* 4. Kingdom Power Rankings Snapshot */}
       <div className="cyber-panel" style={{ padding: '22px', marginBottom: '28px' }}>
@@ -600,7 +417,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </button>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px' }}>
+        <div className="home-kingdom-grid">
           {rankedKingdoms.map((kd) => {
             const cfg = kd.config;
             const finalKdPwr = kd.finalKingdomPower;

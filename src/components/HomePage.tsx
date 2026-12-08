@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import type { KingdomSummary, Player, ViewMode } from '../types/stats';
+import type { KingdomSummary, Player, TierGrade, ViewMode } from '../types/stats';
 import {
   Swords,
   Crown,
@@ -22,6 +22,7 @@ import {
   Tooltip,
   Legend
 } from 'chart.js';
+import type { ChartOptions, ScriptableContext } from 'chart.js';
 import { Bar } from 'react-chartjs-2';
 import { getRankedKingdoms } from '../utils/kingdomRanking';
 import { useAuth } from '../contexts/AuthContext';
@@ -30,6 +31,13 @@ ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
 
 type AttackMetric = 'total_pow' | 'archer_pow' | 'cav_pow' | 'siege_pow';
 
+const DIST_METRIC_LABELS: Record<AttackMetric, string> = {
+  total_pow: 'Total Attack Power',
+  archer_pow: 'Archer Power',
+  cav_pow: 'Cavalry Power',
+  siege_pow: 'Siege Power'
+};
+
 function rankMedalColor(idx: number): string {
   if (idx === 0) return '#fbbf24';
   if (idx === 1) return '#cbd5e1';
@@ -37,24 +45,44 @@ function rankMedalColor(idx: number): string {
   return '#64748b';
 }
 
-function buildPowerHistogram(players: Player[], metric: AttackMetric, binCount = 16) {
-  const values = players.map((p) => p[metric]).filter((v) => v > 0);
-  if (!values.length) return { labels: [] as string[], counts: [] as number[] };
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const span = Math.max(max - min, 1);
-  const step = span / binCount;
-  const counts = new Array(binCount).fill(0);
-  values.forEach((v) => {
-    let idx = Math.floor((v - min) / step);
-    if (idx >= binCount) idx = binCount - 1;
-    counts[idx]++;
+const TIER_ORDER: TierGrade[] = ['S++', 'S+', 'S', 'A', 'B', 'C', 'D'];
+
+const TIER_BAR_COLORS: Record<TierGrade, string> = {
+  'S++': 'rgba(239, 68, 68, 0.82)',
+  'S+': 'rgba(245, 158, 11, 0.82)',
+  S: 'rgba(16, 185, 129, 0.82)',
+  A: 'rgba(59, 130, 246, 0.82)',
+  B: 'rgba(139, 92, 246, 0.82)',
+  C: 'rgba(100, 116, 139, 0.78)',
+  D: 'rgba(71, 85, 105, 0.78)'
+};
+
+const TIER_BORDER_COLORS: Record<TierGrade, string> = {
+  'S++': '#f87171',
+  'S+': '#fbbf24',
+  S: '#34d399',
+  A: '#60a5fa',
+  B: '#a78bfa',
+  C: '#94a3b8',
+  D: '#64748b'
+};
+
+function playerTierForMetric(player: Player, metric: AttackMetric): TierGrade {
+  if (metric === 'archer_pow') return player.archer_pow_tier;
+  if (metric === 'cav_pow') return player.cav_pow_tier;
+  if (metric === 'siege_pow') return player.siege_pow_tier;
+  return player.total_pow_tier;
+}
+
+function buildTierDistribution(players: Player[], metric: AttackMetric) {
+  const counts: Record<TierGrade, number> = { 'S++': 0, 'S+': 0, S: 0, A: 0, B: 0, C: 0, D: 0 };
+  players.forEach((p) => {
+    counts[playerTierForMetric(p, metric)]++;
   });
-  const labels = counts.map((_, i) => {
-    const lo = Math.round(min + i * step);
-    return lo.toLocaleString();
-  });
-  return { labels, counts };
+  return {
+    labels: [...TIER_ORDER],
+    counts: TIER_ORDER.map((t) => counts[t])
+  };
 }
 
 interface TopFiveWidgetProps {
@@ -168,6 +196,9 @@ export const HomePage: React.FC<HomePageProps> = ({
   const [chartCompact, setChartCompact] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches
   );
+  const [chartMotion, setChartMotion] = useState(
+    () => typeof window === 'undefined' || !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 640px)');
@@ -177,25 +208,102 @@ export const HomePage: React.FC<HomePageProps> = ({
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  const histogram = useMemo(
-    () => buildPowerHistogram(players, distMetric, chartCompact ? 10 : 16),
-    [players, distMetric, chartCompact]
-  );
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = () => setChartMotion(!mq.matches);
+    onChange();
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const tierDistribution = useMemo(() => buildTierDistribution(players, distMetric), [players, distMetric]);
   const distChartData = useMemo(
     () => ({
-      labels: histogram.labels,
+      labels: tierDistribution.labels,
       datasets: [
         {
           label: 'Players',
-          data: histogram.counts,
-          backgroundColor: 'rgba(99, 102, 241, 0.55)',
-          borderColor: 'rgba(129, 140, 248, 0.9)',
-          borderWidth: 1,
-          borderRadius: 4
+          data: tierDistribution.counts,
+          borderRadius: 6,
+          borderSkipped: false,
+          borderWidth: 1.5,
+          backgroundColor: TIER_ORDER.map((t) => TIER_BAR_COLORS[t]),
+          borderColor: TIER_ORDER.map((t) => TIER_BORDER_COLORS[t]),
+          hoverBackgroundColor: TIER_ORDER.map((t) => TIER_BORDER_COLORS[t]),
+          hoverBorderWidth: 2
         }
       ]
     }),
-    [histogram]
+    [tierDistribution]
+  );
+
+  const distChartOptions = useMemo<ChartOptions<'bar'>>(
+    () => ({
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: chartMotion
+        ? {
+            duration: 750,
+            easing: 'easeOutQuart'
+          }
+        : false,
+      animations: chartMotion
+        ? {
+            y: {
+              type: 'number',
+              easing: 'easeOutCubic',
+              duration: 900,
+              from: (ctx: ScriptableContext<'bar'>) => {
+                if (ctx.type !== 'data') return;
+                return ctx.chart.scales.y.getPixelForValue(0);
+              },
+              delay: (ctx: ScriptableContext<'bar'>) => (ctx.type === 'data' ? ctx.dataIndex * 40 : 0)
+            }
+          }
+        : {},
+      transitions: {
+        active: {
+          animation: {
+            duration: chartMotion ? 280 : 0
+          }
+        }
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            title: (items: { label?: string }[]) => {
+              const tier = items[0]?.label ?? '';
+              return `${DIST_METRIC_LABELS[distMetric]} · Tier ${tier}`;
+            },
+            label: (item) => `${item.parsed.y ?? 0} players`
+          }
+        }
+      },
+      scales: {
+        x: {
+          ticks: {
+            color: '#94a3b8',
+            maxRotation: 0,
+            minRotation: 0,
+            font: { size: 11, weight: 'bold' as const }
+          },
+          grid: { display: false }
+        },
+        y: {
+          beginAtZero: true,
+          ticks: { color: '#64748b', precision: 0 },
+          grid: { color: 'rgba(255,255,255,0.06)' },
+          title: {
+            display: !chartCompact,
+            text: 'Player count',
+            color: '#94a3b8',
+            font: { size: 11 }
+          }
+        }
+      }
+    }),
+    [chartCompact, chartMotion, distMetric]
   );
 
   const rankedKingdoms = getRankedKingdoms(kingdoms, players);
@@ -204,13 +312,6 @@ export const HomePage: React.FC<HomePageProps> = ({
   const totalKingdoms = rankedKingdoms.length;
   const sPlusPlusCount = players.filter((p) => p.total_pow_tier === 'S++').length;
   const sPlusCount = players.filter((p) => p.total_pow_tier === 'S+').length;
-
-  const distMetricLabels: Record<AttackMetric, string> = {
-    total_pow: 'Total Attack Power',
-    archer_pow: 'Archer Power',
-    cav_pow: 'Cavalry Power',
-    siege_pow: 'Siege Power'
-  };
 
   return (
     <div className="animate-fade-in home-page-root">
@@ -330,14 +431,13 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </div>
 
-      {import.meta.env.DEV && (
-        <div className="cyber-panel home-dist-panel" style={{ padding: '18px', marginBottom: '24px' }}>
+      <div className="cyber-panel home-dist-panel" style={{ padding: '18px', marginBottom: '24px' }}>
           <div className="home-dist-header">
             <div>
               <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: '#fff', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <BarChart2 size={18} color="#818cf8" /> Power distribution (all players)
+                <BarChart2 size={18} color="#818cf8" /> Tier distribution
               </h3>
-              <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Local dev preview: player count per power band</span>
+              <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Players per tier for the selected unit type</span>
             </div>
             <div className="home-dist-tabs">
               {(['total_pow', 'archer_pow', 'cav_pow', 'siege_pow'] as AttackMetric[]).map((m) => (
@@ -347,54 +447,15 @@ export const HomePage: React.FC<HomePageProps> = ({
                   className={`home-dist-tab${distMetric === m ? ' active' : ''}`}
                   onClick={() => setDistMetric(m)}
                 >
-                  {distMetricLabels[m].replace(' Power', '').replace(' Attack', '')}
+                  {DIST_METRIC_LABELS[m].replace(' Power', '').replace(' Attack', '')}
                 </button>
               ))}
             </div>
           </div>
           <div className="home-dist-chart-wrap">
-            <Bar
-              data={distChartData}
-              options={{
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                  legend: { display: false },
-                  tooltip: {
-                    callbacks: {
-                      title: (items) => `${distMetricLabels[distMetric]} ≥ ${items[0]?.label ?? ''}`
-                    }
-                  }
-                },
-                scales: {
-                  x: {
-                    ticks: {
-                      color: '#64748b',
-                      maxRotation: chartCompact ? 0 : 40,
-                      minRotation: chartCompact ? 0 : 40,
-                      font: { size: chartCompact ? 8 : 9 },
-                      autoSkip: true,
-                      maxTicksLimit: chartCompact ? 8 : 14
-                    },
-                    grid: { color: 'rgba(255,255,255,0.04)' }
-                  },
-                  y: {
-                    beginAtZero: true,
-                    ticks: { color: '#64748b', precision: 0 },
-                    grid: { color: 'rgba(255,255,255,0.06)' },
-                    title: {
-                      display: !chartCompact,
-                      text: 'Player count',
-                      color: '#94a3b8',
-                      font: { size: 11 }
-                    }
-                  }
-                }
-              }}
-            />
+            <Bar key={distMetric} data={distChartData} options={distChartOptions} />
           </div>
         </div>
-      )}
 
       {/* 4. Kingdom Power Rankings Snapshot */}
       <div className="cyber-panel" style={{ padding: '22px', marginBottom: '28px' }}>

@@ -27,12 +27,12 @@ Handoff for `/Users/vanosski/Main/Projects/coe/statistics` — refresh this file
 | [src/App.tsx](src/App.tsx) | `public_players.json` initially; full data when `hasFullAccess` (Supabase merge if approved, else dev bypass → `players.json`). |
 | [src/contexts/AuthContext.tsx](src/contexts/AuthContext.tsx) | `isApproved`, `hasFullAccess`, `localDevFullAccess`; session/approval with timeouts. |
 | [src/lib/localDevAccess.ts](src/lib/localDevAccess.ts) | `import.meta.env.DEV` only. `VITE_DEV_FULL_ACCESS=true` or `?dev_key=` matching `VITE_LOCAL_DEV_KEY` in `.env.local`. |
-| [src/components/HomePage.tsx](src/components/HomePage.tsx) | Main landing: hero KPIs + Compare/Kingdoms/Table, Top 5 attack (4 unit types), Top 5 guards, kingdom grid. Dev-only power distribution chart. Styles: [src/index.css](src/index.css) `.home-*`. |
+| [src/components/HomePage.tsx](src/components/HomePage.tsx) | Main landing: hero KPIs + Compare/Kingdoms/Table, Top 5 attack (4 unit types), Top 5 guards, power distribution chart, kingdom grid. Styles: [src/index.css](src/index.css) `.home-*`. |
 | [src/components/KingdomGrid.tsx](src/components/KingdomGrid.tsx) | Kingdom cards; **K292** grayscale + red/orange “ON VACATION” stamp (overlay outside grayscale layer). |
 | [src/utils/kingdomRanking.ts](src/utils/kingdomRanking.ts) | `KINGDOM_CONFIGS` (`redSkills`, badges, civil war flags); `getDynamicTier` / ranked kingdom list. |
 | [.agents/skills/combined-kd-sheet/SKILL.md](.agents/skills/combined-kd-sheet/SKILL.md) | PNG/HTML ranking sheets from `players.json`. |
 
-**Production**: no dev bypass; guests use summaries + login for gated views. **Dev**: `.env.local` with `VITE_DEV_FULL_ACCESS=true` → header badge “Local dev • full data”.
+**Production**: no dev bypass; guests use summaries + login for gated views. **Dev**: `.env.local` with `VITE_DEV_FULL_ACCESS=true` unlocks full data with no extra header badge.
 
 ---
 

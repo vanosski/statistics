@@ -109,7 +109,7 @@ React + Vite provides a fast, modern SPA experience suitable for data-heavy dash
     # → open http://127.0.0.1:5173/?dev_key=your-secret
     ```
 
-    Restart the dev server after changing env files. Header shows **“Local dev • full data”** when bypass is active.
+    Restart the dev server after changing `.env` / `.env.local`.
 
     *(Do not commit secrets. Service role key is for `sync_to_supabase.py` only.)*
 
@@ -187,7 +187,7 @@ When player statistics are updated, run the following Python scripts in order:
 
 *   **`src/components/HomePage.tsx`**:
     *   *Purpose*: Default landing (`#home`) after the global header.
-    *   *Layout*: Hero panel (quick actions + KPI grid), four Top 5 attack-power cards, full-width Top 5 guards, kingdom snapshot, portal cards. Power **distribution histogram** (Chart.js) renders only when `import.meta.env.DEV` is true.
+    *   *Layout*: Hero panel (quick actions + KPI grid), four Top 5 attack-power cards, full-width Top 5 guards, power distribution histogram (Chart.js), kingdom snapshot, portal cards.
 *   **`src/contexts/AuthContext.tsx`** / **`src/lib/localDevAccess.ts`**:
     *   *Purpose*: Session, approval gate, and dev-only full-data bypass.
 *   **`src/components/KdChartsSection.tsx`**: 

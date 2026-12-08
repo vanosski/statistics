@@ -741,25 +741,6 @@
     "lethal": 21.5
   },
   {
-    "name": "(PLY)PEPE",
-    "server": "K282",
-    "total_pow": 2956,
-    "archer_pow": 1124,
-    "cav_pow": 1441,
-    "siege_pow": 391,
-    "total_pow_tier": "C",
-    "total_pow_color": "#64748b",
-    "archer_pow_tier": "C",
-    "archer_pow_color": "#64748b",
-    "cav_pow_tier": "B",
-    "cav_pow_color": "#8b5cf6",
-    "siege_pow_tier": "D",
-    "siege_pow_color": "#475569",
-    "dgp": 346,
-    "is_woc_leader": false,
-    "lethal": 20.5
-  },
-  {
     "name": "(Mac)Farm00000000001",
     "server": "K282",
     "total_pow": 7418,
@@ -9880,25 +9861,6 @@
     "lethal": 20.0
   },
   {
-    "name": "(FLY)PEPE",
-    "server": "K43",
-    "total_pow": 2886,
-    "archer_pow": 1084,
-    "cav_pow": 1424,
-    "siege_pow": 378,
-    "total_pow_tier": "C",
-    "total_pow_color": "#64748b",
-    "archer_pow_tier": "C",
-    "archer_pow_color": "#64748b",
-    "cav_pow_tier": "C",
-    "cav_pow_color": "#64748b",
-    "siege_pow_tier": "D",
-    "siege_pow_color": "#475569",
-    "dgp": 808,
-    "is_woc_leader": false,
-    "lethal": 21.0
-  },
-  {
     "name": "(MBD)Handoru",
     "server": "K43",
     "total_pow": 3721,
@@ -10336,45 +10298,7 @@
     "lethal": 3.0
   },
   {
-    "name": "(MBD)Danute#",
-    "server": "K43",
-    "total_pow": 590,
-    "archer_pow": 300,
-    "cav_pow": 165,
-    "siege_pow": 125,
-    "total_pow_tier": "D",
-    "total_pow_color": "#475569",
-    "archer_pow_tier": "D",
-    "archer_pow_color": "#475569",
-    "cav_pow_tier": "D",
-    "cav_pow_color": "#475569",
-    "siege_pow_tier": "D",
-    "siege_pow_color": "#475569",
-    "dgp": 613,
-    "is_woc_leader": false,
-    "lethal": 12.0
-  },
-  {
-    "name": "(MBD)\u2022Aria1\u2022",
-    "server": "K43",
-    "total_pow": 195,
-    "archer_pow": 69,
-    "cav_pow": 55,
-    "siege_pow": 71,
-    "total_pow_tier": "D",
-    "total_pow_color": "#475569",
-    "archer_pow_tier": "D",
-    "archer_pow_color": "#475569",
-    "cav_pow_tier": "D",
-    "cav_pow_color": "#475569",
-    "siege_pow_tier": "D",
-    "siege_pow_color": "#475569",
-    "dgp": 63,
-    "is_woc_leader": false,
-    "lethal": 0.0
-  },
-  {
-    "name": "K48 (ROC)stanley",
+    "name": "(ROC)stanley",
     "server": "K159",
     "total_pow": 4243,
     "archer_pow": 2153,
@@ -10393,7 +10317,7 @@
     "lethal": 22.5
   },
   {
-    "name": "K48 (ROC)SoldierOfHeaven",
+    "name": "(ROC)SoldierOfHeaven",
     "server": "K159",
     "total_pow": 7235,
     "archer_pow": 2820,
@@ -10412,7 +10336,7 @@
     "lethal": 23.0
   },
   {
-    "name": "K48 (ROC)NoLife",
+    "name": "(ROC)NoLife",
     "server": "K159",
     "total_pow": 5685,
     "archer_pow": 2555,
@@ -10431,7 +10355,7 @@
     "lethal": 22.0
   },
   {
-    "name": "K48 (ROC)Makaveli",
+    "name": "(ROC)Makaveli",
     "server": "K159",
     "total_pow": 5220,
     "archer_pow": 2439,
@@ -10450,7 +10374,7 @@
     "lethal": 22.0
   },
   {
-    "name": "K48 (ROC)Nobody",
+    "name": "(ROC)Nobody",
     "server": "K159",
     "total_pow": 4149,
     "archer_pow": 2500,
@@ -10469,7 +10393,7 @@
     "lethal": 22.0
   },
   {
-    "name": "K48 (ROC)\u8f9b\u5b50A",
+    "name": "(ROC)\u8f9b\u5b50A",
     "server": "K159",
     "total_pow": 5276,
     "archer_pow": 2282,
@@ -10488,7 +10412,7 @@
     "lethal": 22.0
   },
   {
-    "name": "K48 (ROC)Fennix",
+    "name": "(ROC)Fennix",
     "server": "K159",
     "total_pow": 5155,
     "archer_pow": 2690,
@@ -10507,7 +10431,7 @@
     "lethal": 22.0
   },
   {
-    "name": "K48 (ROC)Karramba",
+    "name": "(ROC)Karramba",
     "server": "K159",
     "total_pow": 5076,
     "archer_pow": 3107,
@@ -10526,7 +10450,7 @@
     "lethal": 22.0
   },
   {
-    "name": "K48 (ROC)Ghost",
+    "name": "(ROC)Ghost",
     "server": "K159",
     "total_pow": 4112,
     "archer_pow": 2316,
@@ -10545,7 +10469,7 @@
     "lethal": 22.0
   },
   {
-    "name": "K48 (ROC)\u5929\u72fc\u661f",
+    "name": "(ROC)\u5929\u72fc\u661f",
     "server": "K159",
     "total_pow": 5532,
     "archer_pow": 2497,
@@ -10564,7 +10488,7 @@
     "lethal": 24.0
   },
   {
-    "name": "K48 (ROC)L\u00e9g\u00e8\u00f1dCR7",
+    "name": "(ROC)L\u00e9g\u00e8\u00f1dCR7",
     "server": "K159",
     "total_pow": 4453,
     "archer_pow": 2080,
@@ -10583,7 +10507,7 @@
     "lethal": 22.0
   },
   {
-    "name": "K48 (ROC)\u5c0f\u5929\u72fc\u661f",
+    "name": "(ROC)\u5c0f\u5929\u72fc\u661f",
     "server": "K159",
     "total_pow": 2988,
     "archer_pow": 1619,
@@ -10602,7 +10526,7 @@
     "lethal": 22.0
   },
   {
-    "name": "K48 (ROC)BLUEBIRD",
+    "name": "(ROC)BLUEBIRD",
     "server": "K159",
     "total_pow": 2989,
     "archer_pow": 1647,
@@ -10621,7 +10545,7 @@
     "lethal": 22.0
   },
   {
-    "name": "K48 (ROC)AriaH",
+    "name": "(ROC)AriaH",
     "server": "K159",
     "total_pow": 2141,
     "archer_pow": 1560,
@@ -10640,7 +10564,7 @@
     "lethal": 26.0
   },
   {
-    "name": "K48 (ROC)\u68a6\u7f57\u5927\u738b369",
+    "name": "(ROC)\u68a6\u7f57\u5927\u738b369",
     "server": "K159",
     "total_pow": 1700,
     "archer_pow": 521,
@@ -10659,7 +10583,7 @@
     "lethal": 21.5
   },
   {
-    "name": "K48 (ROC)Alex885",
+    "name": "(ROC)Alex885",
     "server": "K159",
     "total_pow": 3582,
     "archer_pow": 1890,
@@ -10678,7 +10602,7 @@
     "lethal": 21.5
   },
   {
-    "name": "K48 (ROC)\u8d2a\u72fc\u661f",
+    "name": "(ROC)\u8d2a\u72fc\u661f",
     "server": "K159",
     "total_pow": 6522,
     "archer_pow": 2746,
@@ -10697,7 +10621,7 @@
     "lethal": 23.0
   },
   {
-    "name": "K48 (ROC)\u4fdd\u7f57-\u4f0a\u5c14-\u5e15\u5fb7",
+    "name": "(ROC)\u4fdd\u7f57-\u4f0a\u5c14-\u5e15\u5fb7",
     "server": "K159",
     "total_pow": 3599,
     "archer_pow": 2117,
@@ -10716,7 +10640,7 @@
     "lethal": 23.5
   },
   {
-    "name": "K48 (ROC)\u4e03\u6740\u661f",
+    "name": "(ROC)\u4e03\u6740\u661f",
     "server": "K159",
     "total_pow": 5008,
     "archer_pow": 2326,
@@ -10735,7 +10659,7 @@
     "lethal": 23.0
   },
   {
-    "name": "K48 (ROC)sushi",
+    "name": "(ROC)sushi",
     "server": "K159",
     "total_pow": 2867,
     "archer_pow": 1668,
@@ -10754,26 +10678,7 @@
     "lethal": 24.0
   },
   {
-    "name": "K48 (ROC)Legend3",
-    "server": "K159",
-    "total_pow": 757,
-    "archer_pow": 311,
-    "cav_pow": 264,
-    "siege_pow": 182,
-    "total_pow_tier": "D",
-    "total_pow_color": "#475569",
-    "archer_pow_tier": "D",
-    "archer_pow_color": "#475569",
-    "cav_pow_tier": "D",
-    "cav_pow_color": "#475569",
-    "siege_pow_tier": "D",
-    "siege_pow_color": "#475569",
-    "dgp": 713,
-    "is_woc_leader": false,
-    "lethal": 23.0
-  },
-  {
-    "name": "K48 (ROC)KARDAS",
+    "name": "(ROC)KARDAS",
     "server": "K159",
     "total_pow": 4349,
     "archer_pow": 2423,
@@ -10792,7 +10697,7 @@
     "lethal": 23.0
   },
   {
-    "name": "K48 (ROC)\u7834\u519b\u661f",
+    "name": "(ROC)\u7834\u519b\u661f",
     "server": "K159",
     "total_pow": 4078,
     "archer_pow": 2013,
@@ -10811,7 +10716,7 @@
     "lethal": 22.0
   },
   {
-    "name": "K48 (ROC)MrWine",
+    "name": "(ROC)MrWine",
     "server": "K159",
     "total_pow": 1811,
     "archer_pow": 1343,
@@ -10828,25 +10733,6 @@
     "dgp": 806,
     "is_woc_leader": false,
     "lethal": 23.0
-  },
-  {
-    "name": "(ROC)stanley",
-    "server": "K159",
-    "total_pow": 4037,
-    "archer_pow": 1947,
-    "cav_pow": 1271,
-    "siege_pow": 819,
-    "total_pow_tier": "B",
-    "total_pow_color": "#8b5cf6",
-    "archer_pow_tier": "A",
-    "archer_pow_color": "#3b82f6",
-    "cav_pow_tier": "C",
-    "cav_pow_color": "#64748b",
-    "siege_pow_tier": "D",
-    "siege_pow_color": "#475569",
-    "dgp": 1097,
-    "is_woc_leader": false,
-    "lethal": 22.5
   },
   {
     "name": "(SEA)Jan",

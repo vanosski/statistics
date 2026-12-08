@@ -32,7 +32,8 @@ export const KINGDOM_CONFIGS: Record<string, KingdomRankingConfig> = {
   'K83': { redSkills: 5, tierBadge: 'TIER S++', badgeClass: 'bg-crimson' },
   'K51': { redSkills: 2, tierBadge: 'TIER S++', badgeClass: 'bg-crimson' },
   'K59': { redSkills: 1, tierBadge: 'TIER B', badgeClass: 'bg-purple' },
-  'K267': { redSkills: 1, tierBadge: 'TIER B', badgeClass: 'bg-purple' }
+  'K267': { redSkills: 1, tierBadge: 'TIER B', badgeClass: 'bg-purple' },
+  'K296': { redSkills: 2, tierBadge: 'TIER A', badgeClass: 'bg-blue' }
 };
 
 export function getDynamicTier(power: number, topPower: number): { tierBadge: string; badgeClass: string } {

@@ -8,6 +8,13 @@ export interface KingdomRankingConfig {
   isCivilWar?: boolean;
 }
 
+/** Rosters kept in player DB but hidden from Kingdom Cards / KD charts (e.g. single-player imports). */
+export const KINGDOMS_HIDDEN_FROM_KD_UI = new Set(['K336', 'K451']);
+
+export function isKingdomShownOnKdPage(server: string): boolean {
+  return !KINGDOMS_HIDDEN_FROM_KD_UI.has(server);
+}
+
 export const KINGDOM_CONFIGS: Record<string, KingdomRankingConfig> = {
   'K197': { redSkills: 5, tierBadge: 'TIER S+', badgeClass: 'bg-gold' },
   'K60': { redSkills: 1, tierBadge: 'TIER S+', badgeClass: 'bg-gold' },
@@ -64,7 +71,7 @@ export interface RankedKingdom extends KingdomSummary {
 }
 
 export function getRankedKingdoms(kingdoms: KingdomSummary[], players: Player[]): RankedKingdom[] {
-  const calculated = kingdoms.filter(kd => kd.server !== 'K336').map((kd) => {
+  const calculated = kingdoms.filter((kd) => isKingdomShownOnKdPage(kd.server)).map((kd) => {
     const config = KINGDOM_CONFIGS[kd.server] || {
       redSkills: 1,
       tierBadge: 'TIER C',

@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { BarChart2, ArrowDownUp } from 'lucide-react';
 import type { KingdomSummary, UnitPowType, Player } from '../types/stats';
+import { isKingdomShownOnKdPage } from '../utils/kingdomRanking';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -33,7 +34,10 @@ interface KdChartsSectionProps {
 }
 
 export const KdChartsSection: React.FC<KdChartsSectionProps> = ({ kingdoms: rawKingdoms, players }) => {
-  const kingdoms = useMemo(() => rawKingdoms.filter(k => k.server !== 'K336'), [rawKingdoms]);
+  const kingdoms = useMemo(
+    () => rawKingdoms.filter((k) => isKingdomShownOnKdPage(k.server)),
+    [rawKingdoms]
+  );
   const [activeUnit, setActiveUnit] = useState<UnitPowType>('total_pow');
   const [activeStrengthView, setActiveStrengthView] = useState<'All' | 'Total' | 'Archer' | 'Cav' | 'Siege'>('All');
   const [sortStrongestToWeakest, setSortStrongestToWeakest] = useState<boolean>(true);

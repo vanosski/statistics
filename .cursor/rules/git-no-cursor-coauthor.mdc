@@ -1,0 +1,12 @@
+---
+description: Git commits must not credit Cursor as co-author
+alwaysApply: true
+---
+
+# Git commits
+
+- **Never** add `Co-authored-by: Cursor` or any Cursor agent trailer to commit messages.
+- When the user asks to commit, use a plain message body only (title + optional body). No co-author lines.
+- **Always** run git commit via hooks in this repo: `git -c core.hooksPath=.githooks commit ...` (strips IDE-injected trailers).
+- Tell the user once to run: `git config core.hooksPath .githooks` so their own commits are covered too.
+- Do not amend or force-push unless the user explicitly requests history rewrite.

@@ -27,7 +27,7 @@ export const KINGDOM_CONFIGS: Record<string, KingdomRankingConfig> = {
   'K57': { redSkills: 3, tierBadge: 'TIER A', badgeClass: 'bg-blue' },
   'K138': { redSkills: 1, tierBadge: 'TIER A', badgeClass: 'bg-blue' },
   'K43': { redSkills: 1, tierBadge: 'TIER A', badgeClass: 'bg-blue', isCivilWar: true },
-  'K48': { redSkills: 4, tierBadge: 'TIER A', badgeClass: 'bg-blue', customBuff: 0.05 },
+  'K48': { redSkills: 5, tierBadge: 'TIER A', badgeClass: 'bg-blue', customBuff: 0.05 },
   'K88': { redSkills: 6, tierBadge: 'TIER S', badgeClass: 'bg-emerald' },
   'K27': { redSkills: 1, tierBadge: 'TIER A', badgeClass: 'bg-blue', isCivilWar: true },
   'K162': { redSkills: 5, tierBadge: 'TIER S', badgeClass: 'bg-emerald', isCivilWar: false },

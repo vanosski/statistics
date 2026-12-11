@@ -23,7 +23,7 @@ export const KINGDOM_CONFIGS: Record<string, KingdomRankingConfig> = {
   'K91': { redSkills: 3, tierBadge: 'TIER A', badgeClass: 'bg-blue', isCivilWar: true },
   'K159': { redSkills: 1, tierBadge: 'TIER B', badgeClass: 'bg-purple', isCivilWar: true },
   'K282': { redSkills: 1, tierBadge: 'TIER B', badgeClass: 'bg-purple' },
-  'K170': { redSkills: 1, tierBadge: 'TIER S', badgeClass: 'bg-emerald', customBuff: 0.03 },
+  'K170': { redSkills: 1, tierBadge: 'TIER S', badgeClass: 'bg-emerald' },
   'K57': { redSkills: 3, tierBadge: 'TIER A', badgeClass: 'bg-blue' },
   'K138': { redSkills: 1, tierBadge: 'TIER A', badgeClass: 'bg-blue' },
   'K43': { redSkills: 1, tierBadge: 'TIER A', badgeClass: 'bg-blue', isCivilWar: true },
@@ -54,10 +54,12 @@ export function getDynamicTier(power: number, topPower: number): { tierBadge: st
   return { tierBadge: 'TIER D', badgeClass: 'bg-purple' };
 }
 
-export function getRedSkillMultiplier(skills: number, customBuff?: number): number {
-  if (customBuff !== undefined) return customBuff;
+export function getRedSkillMultiplier(skills: number, _customBuff?: number): number {
   if (skills <= 0) return 0.0;
-  return 0.04 + (skills - 1) * 0.01;
+  if (skills === 1) return 0.10;
+  if (skills === 2) return 0.13;
+  if (skills === 3) return 0.15;
+  return 0.15 + (skills - 3) * 0.01;
 }
 
 export interface RankedKingdom extends KingdomSummary {

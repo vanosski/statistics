@@ -96,7 +96,7 @@ export const Header: React.FC = () => {
         }}
       >
         <Calendar size={12} color="#818cf8" />
-        <span>Last Updated: December 13, 2026</span>
+        <span>Under Update</span>
       </div>
     </header>
   );

@@ -35,7 +35,10 @@ interface KdChartsSectionProps {
 
 export const KdChartsSection: React.FC<KdChartsSectionProps> = ({ kingdoms: rawKingdoms, players }) => {
   const kingdoms = useMemo(
-    () => rawKingdoms.filter((k) => isKingdomShownOnKdPage(k.server)),
+    () =>
+      rawKingdoms
+        .filter((k) => isKingdomShownOnKdPage(k.server))
+        .sort((a, b) => (parseInt(a.server.replace(/\D/g, ''), 10) || 0) - (parseInt(b.server.replace(/\D/g, ''), 10) || 0)),
     [rawKingdoms]
   );
   const [activeUnit, setActiveUnit] = useState<UnitPowType>('total_pow');

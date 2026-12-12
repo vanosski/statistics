@@ -1400,3 +1400,14 @@ h1, h2, h3, h4 {
 
 #playerTable[data-col-group="Siege"] th:nth-child(n + 3):nth-child(-n + 41),
 #playerTable[data-col-group="Siege"] td:nth-child(n + 3):nth-child(-n + 41) { display: none; }
+
+/* Mobile: unstick Rank + Player columns so stat columns have full room to scroll */
+@media (max-width: 768px) {
+  #playerTable th:nth-child(1),
+  #playerTable td:nth-child(1),
+  #playerTable th:nth-child(2),
+  #playerTable td:nth-child(2) {
+    position: static;
+    box-shadow: none;
+  }
+}

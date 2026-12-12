@@ -483,14 +483,14 @@ export const PlayerTable: React.FC<PlayerTableProps> = ({
           overflowY: 'hidden'
         }}
       >
-        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', padding: '10px 14px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+        <div className="custom-scrollbar" style={{ display: 'flex', gap: '6px', flexWrap: 'nowrap', overflowX: 'auto', padding: '10px 14px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
           {(['All', 'Overview', 'Troop', 'Infantry', 'Cavalry', 'Archer', 'Siege'] as const).map((grp) => (
             <button
               key={grp}
               type="button"
               onClick={() => setColGroup(grp)}
               className={`btn-toggle ${colGroup === grp ? 'active' : ''}`}
-              style={{ padding: '4px 10px', fontSize: '0.78rem' }}
+              style={{ padding: '5px 12px', fontSize: '0.78rem', flexShrink: 0, whiteSpace: 'nowrap' }}
             >
               {grp}
             </button>

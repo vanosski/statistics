@@ -500,7 +500,6 @@ export const KdChartsSection: React.FC<KdChartsSectionProps> = ({ kingdoms: rawK
           fill: true,
         },
       ],
-      playerNames: kdPlayers.map((p) => p.name),
     };
   }, [players, selectedDropoffKd]);
 
@@ -515,12 +514,7 @@ export const KdChartsSection: React.FC<KdChartsSectionProps> = ({ kingdoms: rawK
         borderWidth: 1,
         padding: 10,
         callbacks: {
-          title: (items: any[]) => {
-            if (!items.length) return '';
-            const idx = items[0].dataIndex;
-            const name = (dropoffChartData as any).playerNames?.[idx] || '';
-            return `${items[0].label} — ${name}`;
-          },
+          title: (items: any[]) => (items.length ? `Rank ${items[0].label}` : ''),
           label: (ctx: any) => `Total Power: ${ctx.parsed.y.toLocaleString()}`,
         },
       },

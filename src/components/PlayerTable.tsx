@@ -118,6 +118,7 @@ export const PlayerTable: React.FC<PlayerTableProps> = ({
   const [sortCol, setSortCol] = useState<keyof Player>('total_pow');
   const [sortAsc, setSortAsc] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
+  const [colGroup, setColGroup] = useState<'All' | 'Overview' | 'Troop' | 'Infantry' | 'Cavalry' | 'Archer' | 'Siege'>('All');
 
   // Dynamically extract all servers/kingdoms present in the roster and sort them naturally (e.g. K27, K43, K48...)
   const availableServers = React.useMemo(() => {
@@ -503,8 +504,21 @@ export const PlayerTable: React.FC<PlayerTableProps> = ({
           overflowY: 'hidden'
         }}
       >
-        <div style={{ maxHeight: '1000px', overflowX: 'auto', overflowY: 'auto' }}>
-          <table id="playerTable" style={{ width: '100%', minWidth: '3800px', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
+        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', padding: '10px 14px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+          {(['All', 'Overview', 'Troop', 'Infantry', 'Cavalry', 'Archer', 'Siege'] as const).map((grp) => (
+            <button
+              key={grp}
+              type="button"
+              onClick={() => setColGroup(grp)}
+              className={`btn-toggle ${colGroup === grp ? 'active' : ''}`}
+              style={{ padding: '4px 10px', fontSize: '0.78rem' }}
+            >
+              {grp}
+            </button>
+          ))}
+        </div>
+        <div style={{ maxHeight: '75vh', overflowX: 'auto', overflowY: 'auto' }}>
+          <table id="playerTable" data-col-group={colGroup} style={{ width: '100%', minWidth: colGroup === 'All' ? '3800px' : 'max-content', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
             <thead style={{ position: 'sticky', top: 0, background: '#0f172a', zIndex: 10 }}>
               <tr>
                 <th style={{ padding: '12px 10px', color: 'var(--text-muted)' }}>Rank</th>

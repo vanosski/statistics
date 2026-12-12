@@ -1337,3 +1337,66 @@ h1, h2, h3, h4 {
   text-shadow: none !important;
   filter: none !important;
 }
+
+/* Sticky Rank + Player columns and sticky header for Complete All-Attribute Player Table */
+.custom-scrollbar:has(#playerTable) {
+  max-height: 75vh;
+  overflow: auto !important;
+}
+
+#playerTable thead th {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  background: #0f172a;
+}
+
+#playerTable th:nth-child(1),
+#playerTable td:nth-child(1) {
+  position: sticky;
+  left: 0;
+  z-index: 10;
+  background: #0f172a;
+  min-width: 56px;
+}
+
+#playerTable th:nth-child(2),
+#playerTable td:nth-child(2) {
+  position: sticky;
+  left: 56px;
+  z-index: 10;
+  background: #0f172a;
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.35);
+}
+
+#playerTable thead th:nth-child(1),
+#playerTable thead th:nth-child(2) {
+  z-index: 25;
+}
+
+/* Column group filtering for #playerTable */
+#playerTable[data-col-group="Overview"] th:nth-child(n + 14),
+#playerTable[data-col-group="Overview"] td:nth-child(n + 14) { display: none; }
+
+#playerTable[data-col-group="Troop"] th:nth-child(n + 3):nth-child(-n + 13),
+#playerTable[data-col-group="Troop"] td:nth-child(n + 3):nth-child(-n + 13),
+#playerTable[data-col-group="Troop"] th:nth-child(n + 21),
+#playerTable[data-col-group="Troop"] td:nth-child(n + 21) { display: none; }
+
+#playerTable[data-col-group="Infantry"] th:nth-child(n + 3):nth-child(-n + 20),
+#playerTable[data-col-group="Infantry"] td:nth-child(n + 3):nth-child(-n + 20),
+#playerTable[data-col-group="Infantry"] th:nth-child(n + 28),
+#playerTable[data-col-group="Infantry"] td:nth-child(n + 28) { display: none; }
+
+#playerTable[data-col-group="Cavalry"] th:nth-child(n + 3):nth-child(-n + 27),
+#playerTable[data-col-group="Cavalry"] td:nth-child(n + 3):nth-child(-n + 27),
+#playerTable[data-col-group="Cavalry"] th:nth-child(n + 35),
+#playerTable[data-col-group="Cavalry"] td:nth-child(n + 35) { display: none; }
+
+#playerTable[data-col-group="Archer"] th:nth-child(n + 3):nth-child(-n + 34),
+#playerTable[data-col-group="Archer"] td:nth-child(n + 3):nth-child(-n + 34),
+#playerTable[data-col-group="Archer"] th:nth-child(n + 42),
+#playerTable[data-col-group="Archer"] td:nth-child(n + 42) { display: none; }
+
+#playerTable[data-col-group="Siege"] th:nth-child(n + 3):nth-child(-n + 41),
+#playerTable[data-col-group="Siege"] td:nth-child(n + 3):nth-child(-n + 41) { display: none; }

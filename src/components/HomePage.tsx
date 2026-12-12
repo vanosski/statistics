@@ -319,27 +319,27 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="home-hero-stats">
           <div className="home-stat-tile home-stat-violet">
             <LayoutGrid size={22} strokeWidth={2.25} />
-            <span className="home-stat-num">{totalKingdoms}</span>
+            <span className="home-stat-num glitch" data-text={totalKingdoms}>{totalKingdoms}</span>
             <span className="home-stat-lbl">Kingdoms</span>
           </div>
           <div className="home-stat-tile home-stat-indigo">
             <Users size={22} strokeWidth={2.25} />
-            <span className="home-stat-num">{totalPlayers}</span>
+            <span className="home-stat-num glitch" data-text={totalPlayers}>{totalPlayers}</span>
             <span className="home-stat-lbl">Players</span>
           </div>
           <div className="home-stat-tile home-stat-red">
             <Flame size={22} strokeWidth={2.25} />
-            <span className="home-stat-num">{sPlusPlusCount}</span>
+            <span className="home-stat-num glitch" data-text={sPlusPlusCount}>{sPlusPlusCount}</span>
             <span className="home-stat-lbl">S++ tier</span>
           </div>
           <div className="home-stat-tile home-stat-gold">
             <Award size={22} strokeWidth={2.25} />
-            <span className="home-stat-num">{sPlusCount}</span>
+            <span className="home-stat-num glitch" data-text={sPlusCount}>{sPlusCount}</span>
             <span className="home-stat-lbl">S+ tier</span>
           </div>
           <div className="home-stat-tile home-stat-green">
             <Crown size={22} strokeWidth={2.25} />
-            <span className="home-stat-num home-stat-kd">{rankedKingdoms[0]?.server || 'N/A'}</span>
+            <span className="home-stat-num home-stat-kd glitch" data-text={rankedKingdoms[0]?.server || 'N/A'}>{rankedKingdoms[0]?.server || 'N/A'}</span>
             <span className="home-stat-lbl">Rank #1 KD</span>
           </div>
         </div>

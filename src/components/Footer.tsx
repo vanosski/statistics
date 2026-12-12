@@ -50,7 +50,7 @@ export const Footer: React.FC = () => {
       >
         <span>Last Land Statistics Tracker</span>
         <span>•</span>
-        <span>Last Updated: September 1, 2026</span>
+        <span>Last Updated: December 13, 2026</span>
         <span>•</span>
         <span>
           Made by <strong style={{ color: '#a5b4fc' }}>Arya</strong> and{' '}

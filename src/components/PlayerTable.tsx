@@ -212,6 +212,12 @@ export const PlayerTable: React.FC<PlayerTableProps> = ({
     if (valA === null || valA === undefined) valA = 0;
     if (valB === null || valB === undefined) valB = 0;
 
+    if (sortCol === 'server') {
+      const numA = parseInt(String(valA).replace(/\D/g, ''), 10) || 0;
+      const numB = parseInt(String(valB).replace(/\D/g, ''), 10) || 0;
+      return sortAsc ? numA - numB : numB - numA;
+    }
+
     if (typeof valA === 'string') {
       valA = valA.toLowerCase();
       valB = (valB as string).toLowerCase();

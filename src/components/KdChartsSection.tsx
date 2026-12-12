@@ -14,7 +14,7 @@ import {
   LineElement,
   RadialLinearScale
 } from 'chart.js';
-import { Bar } from 'react-chartjs-2';
+import { Bar, Line } from 'react-chartjs-2';
 
 ChartJS.register(
   CategoryScale,
@@ -43,6 +43,7 @@ export const KdChartsSection: React.FC<KdChartsSectionProps> = ({ kingdoms: rawK
   const [sortStrongestToWeakest, setSortStrongestToWeakest] = useState<boolean>(true);
   const [activeTop10View, setActiveTop10View] = useState<'All' | 'Total' | 'Archer' | 'Cav' | 'Siege'>('All');
   const [sortTop10Strongest, setSortTop10Strongest] = useState<boolean>(true);
+  const [dropoffKd, setDropoffKd] = useState<string>('');
 
   const tierColors: Record<string, string> = {
     'S++': '#ef4444',
@@ -142,8 +143,8 @@ export const KdChartsSection: React.FC<KdChartsSectionProps> = ({ kingdoms: rawK
     }
   ];
 
-  const strengthDatasets = activeStrengthView === 'All' 
-    ? allStrengthDatasets 
+  const strengthDatasets = activeStrengthView === 'All'
+    ? allStrengthDatasets
     : allStrengthDatasets.filter(d => d.id === activeStrengthView);
 
   const strengthChartData = {
@@ -216,12 +217,88 @@ export const KdChartsSection: React.FC<KdChartsSectionProps> = ({ kingdoms: rawK
       data: defaultServers.map((server) => {
         const kdPlayers = players.filter((p) => p.server === server);
         const totalUnitPower = kdPlayers.reduce((sum, p) => sum + ((p[activeUnit] as number) || 0), 0);
-        
+
         if (totalUnitPower === 0) return 0;
 
         const tierField = `${activeUnit}_tier` as keyof Player;
         const tierPlayers = kdPlayers.filter((p) => p[tierField] === tier);
         const tierPower = tierPlayers.reduce((sum, p) => sum + ((p[activeUnit] as number) || 0), 0);
+
+        const selectedDropoffKd = dropoffKd || kingdoms[0]?.server || '';
+
+        const dropoffStats = useMemo(() => {
+          const kdPlayers = players
+            .filter((p) => p.server === selectedDropoffKd && p.total_pow > 0)
+            .sort((a, b) => b.total_pow - a.total_pow);
+          if (kdPlayers.length === 0) return null;
+          const top = Math.round(kdPlayers[0].total_pow);
+          const bot = Math.round(kdPlayers[kdPlayers.length - 1].total_pow);
+          const mid = Math.round(kdPlayers[Math.floor(kdPlayers.length / 2)].total_pow);
+          const dropPct = top > 0 ? Math.round(((top - bot) / top) * 100) : 0;
+          return { top, mid, bot, dropPct, count: kdPlayers.length };
+        }, [players, selectedDropoffKd]);
+
+        const dropoffChartData = useMemo(() => {
+          const kdPlayers = players
+            .filter((p) => p.server === selectedDropoffKd && p.total_pow > 0)
+            .sort((a, b) => b.total_pow - a.total_pow);
+
+          return {
+            labels: kdPlayers.map((_, idx) => `#${idx + 1}`),
+            datasets: [
+              {
+                label: `${selectedDropoffKd} Total Power`,
+                data: kdPlayers.map((p) => Math.round(p.total_pow)),
+                borderColor: '#38bdf8',
+                borderWidth: 2.5,
+                backgroundColor: (ctx: any) => {
+                  const chart = ctx.chart;
+                  const { ctx: c, chartArea } = chart;
+                  if (!chartArea) return 'rgba(56, 189, 248, 0.15)';
+                  const grad = c.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
+                  grad.addColorStop(0, 'rgba(56, 189, 248, 0.35)');
+                  grad.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
+                  return grad;
+                },
+                tension: 0.3,
+                pointRadius: 3.5,
+                pointBackgroundColor: '#0f172a',
+                pointBorderColor: '#38bdf8',
+                pointBorderWidth: 2,
+                pointHoverRadius: 6,
+                fill: true,
+              },
+            ],
+            playerNames: kdPlayers.map((p) => p.name),
+          };
+        }, [players, selectedDropoffKd]);
+
+        const dropoffOptions: any = {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: 'rgba(15, 23, 42, 0.95)',
+              borderColor: 'rgba(56, 189, 248, 0.4)',
+              borderWidth: 1,
+              padding: 10,
+              callbacks: {
+                title: (items: any[]) => {
+                  if (!items.length) return '';
+                  const idx = items[0].dataIndex;
+                  const name = (dropoffChartData as any).playerNames?.[idx] || '';
+                  return `${items[0].label} — ${name}`;
+                },
+                label: (ctx: any) => `Total Power: ${ctx.parsed.y.toLocaleString()}`,
+              },
+            },
+          },
+          scales: {
+            x: { title: { display: true, text: 'Player Rank (Top to Bottom)', color: '#94a3b8' }, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.04)' } },
+            y: { beginAtZero: true, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.07)' } },
+          },
+        };
 
         return (tierPower / totalUnitPower) * 100;
       }),
@@ -239,7 +316,7 @@ export const KdChartsSection: React.FC<KdChartsSectionProps> = ({ kingdoms: rawK
     const kdPlayers = players.filter(p => p.server === server).sort((a, b) => b.total_pow - a.total_pow);
     const totalPower = kdPlayers.reduce((sum, p) => sum + p.total_pow, 0);
     const top3Power = kdPlayers.slice(0, 3).reduce((sum, p) => sum + p.total_pow, 0);
-    
+
     if (totalPower === 0) return { top3: 0, rest: 0 };
     return {
       top3: (top3Power / totalPower) * 100,
@@ -343,6 +420,117 @@ export const KdChartsSection: React.FC<KdChartsSectionProps> = ({ kingdoms: rawK
     }
   };
 
+  const specializationChartData = useMemo(() => {
+    const labels = kingdoms.map((k) => k.server);
+    const pct = (part: number, total: number) => (total > 0 ? Number(((part / total) * 100).toFixed(1)) : 0);
+    return {
+      labels,
+      datasets: [
+        {
+          label: 'Infantry (WoC) %',
+          data: kingdoms.map((k) => pct(Math.max(0, k.avg_total - k.avg_archer - k.avg_cav - k.avg_siege), k.avg_total)),
+          backgroundColor: 'rgba(129, 140, 248, 0.85)',
+        },
+        {
+          label: 'Archer %',
+          data: kingdoms.map((k) => pct(k.avg_archer, k.avg_total)),
+          backgroundColor: 'rgba(52, 211, 153, 0.85)',
+        },
+        {
+          label: 'Cavalry %',
+          data: kingdoms.map((k) => pct(k.avg_cav, k.avg_total)),
+          backgroundColor: 'rgba(251, 191, 36, 0.85)',
+        },
+        {
+          label: 'Siege %',
+          data: kingdoms.map((k) => pct(k.avg_siege, k.avg_total)),
+          backgroundColor: 'rgba(248, 113, 113, 0.85)',
+        },
+      ],
+    };
+  }, [kingdoms]);
+
+  const specializationOptions: any = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { labels: { color: '#cbd5e1', font: { size: 11 } } },
+      tooltip: {
+        callbacks: {
+          label: (ctx: any) => `${ctx.dataset.label}: ${ctx.parsed.y}%`,
+        },
+      },
+    },
+    scales: {
+      x: { stacked: true, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+      y: { stacked: true, max: 100, ticks: { color: '#94a3b8', callback: (v: any) => `${v}%` }, grid: { color: 'rgba(255,255,255,0.08)' } },
+    },
+  };
+
+  const selectedDropoffKd = dropoffKd || kingdoms[0]?.server || '';
+
+  const dropoffChartData = useMemo(() => {
+    const kdPlayers = players
+      .filter((p) => p.server === selectedDropoffKd && p.total_pow > 0)
+      .sort((a, b) => b.total_pow - a.total_pow);
+
+    return {
+      labels: kdPlayers.map((_, idx) => `#${idx + 1}`),
+      datasets: [
+        {
+          label: `${selectedDropoffKd} Total Power`,
+          data: kdPlayers.map((p) => Math.round(p.total_pow)),
+          borderColor: '#38bdf8',
+          borderWidth: 2.5,
+          backgroundColor: (ctx: any) => {
+            const chart = ctx.chart;
+            const { ctx: c, chartArea } = chart;
+            if (!chartArea) return 'rgba(56, 189, 248, 0.15)';
+            const grad = c.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
+            grad.addColorStop(0, 'rgba(56, 189, 248, 0.35)');
+            grad.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
+            return grad;
+          },
+          tension: 0.3,
+          pointRadius: 3.5,
+          pointBackgroundColor: '#0f172a',
+          pointBorderColor: '#38bdf8',
+          pointBorderWidth: 2,
+          pointHoverRadius: 6,
+          fill: true,
+        },
+      ],
+      playerNames: kdPlayers.map((p) => p.name),
+    };
+  }, [players, selectedDropoffKd]);
+
+  const dropoffOptions: any = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: 'rgba(15, 23, 42, 0.95)',
+        borderColor: 'rgba(56, 189, 248, 0.4)',
+        borderWidth: 1,
+        padding: 10,
+        callbacks: {
+          title: (items: any[]) => {
+            if (!items.length) return '';
+            const idx = items[0].dataIndex;
+            const name = (dropoffChartData as any).playerNames?.[idx] || '';
+            return `${items[0].label} — ${name}`;
+          },
+          label: (ctx: any) => `Total Power: ${ctx.parsed.y.toLocaleString()}`,
+        },
+      },
+    },
+    scales: {
+      x: { title: { display: true, text: 'Player Rank (Top to Bottom)', color: '#94a3b8' }, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.04)' } },
+      y: { beginAtZero: true, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.07)' } },
+    },
+  };
+
   return (
     <div style={{ width: '100%', maxWidth: '1400px', marginBottom: '32px' }} className="animate-fade-in">
       <div className="section-title">
@@ -360,7 +548,7 @@ export const KdChartsSection: React.FC<KdChartsSectionProps> = ({ kingdoms: rawK
       >
         {/* ROW 1 */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '20px' }}>
-          
+
           {/* Chart 1 */}
           <div className="cyber-panel" style={{ padding: '20px', boxShadow: '0 16px 40px -12px rgba(0, 0, 0, 0.8), 0 0 20px rgba(99, 102, 241, 0.15)' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
@@ -417,7 +605,7 @@ export const KdChartsSection: React.FC<KdChartsSectionProps> = ({ kingdoms: rawK
                 {sortStrongestToWeakest ? 'Ranked from Strongest to Weakest' : 'Standard Kingdom Order'}
               </span>
             </div>
-            
+
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
               <button
                 className={`btn-toggle ${sortStrongestToWeakest ? 'active' : ''}`}
@@ -470,7 +658,7 @@ export const KdChartsSection: React.FC<KdChartsSectionProps> = ({ kingdoms: rawK
                 Apex comparison of the Top 10 players of each kingdom
               </span>
             </div>
-            
+
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
               <button
                 className={`btn-toggle ${sortTop10Strongest ? 'active' : ''}`}
@@ -512,7 +700,53 @@ export const KdChartsSection: React.FC<KdChartsSectionProps> = ({ kingdoms: rawK
           </div>
         </div>
 
+        {/* Chart 5: Troop Specialization Breakdown */}
+        <div className="glass-panel" style={{ padding: '20px', display: 'flex', flexDirection: 'column', gridColumn: '1 / -1' }}>
+          <div style={{ marginBottom: '16px' }}>
+            <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#fff', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              Troop Specialization Breakdown (100% Stacked)
+            </h3>
+            <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '4px' }}>
+              Share of each Kingdom&apos;s average power from Infantry (WoC), Archer, Cavalry, and Siege.
+            </p>
+          </div>
+          <div className="custom-scrollbar" style={{ overflowX: 'auto', overflowY: 'hidden', paddingBottom: '8px' }}>
+            <div style={{ height: '300px', minWidth: `${Math.max(kingdoms.length * 45, 500)}px`, position: 'relative' }}>
+              <Bar data={specializationChartData} options={specializationOptions} />
+            </div>
+          </div>
+        </div>
+
       </div>
+
+      {/* Chart 6: KD Power Drop-off Curve */}
+      <div className="glass-panel" style={{ padding: '20px', display: 'flex', flexDirection: 'column', gridColumn: '1 / -1' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '12px' }}>
+          <div>
+            <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#fff', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              Attack Power Drop-off (Top to Bottom)
+            </h3>
+            <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '4px' }}>
+              Shows how sharply a Kingdom&apos;s Attack Power drops from #1 down to the bottom of the roster.
+            </p>
+          </div>
+          <select
+            value={selectedDropoffKd}
+            onChange={(e) => setDropoffKd(e.target.value)}
+            style={{ background: '#0f172a', color: '#f8fafc', border: '1px solid #334155', borderRadius: '6px', padding: '6px 10px', fontSize: '0.85rem' }}
+          >
+            {[...kingdoms]
+              .sort((a, b) => (parseInt(a.server.replace(/\D/g, ''), 10) || 0) - (parseInt(b.server.replace(/\D/g, ''), 10) || 0))
+              .map((k) => (
+                <option key={k.server} value={k.server}>{k.server}</option>
+              ))}
+          </select>
+        </div>
+        <div style={{ height: '300px', position: 'relative' }}>
+          <Line data={dropoffChartData} options={dropoffOptions} />
+        </div>
+      </div>
+
     </div>
   );
 };

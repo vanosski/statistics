@@ -441,27 +441,6 @@ export const PlayerTable: React.FC<PlayerTableProps> = ({
               onToggle={(t) => toggleFilter('tiers', t)}
             />
 
-            <select
-              value={filters.tierType}
-              onChange={(e) => onFiltersChange && onFiltersChange({ ...filters, tierType: e.target.value as import('../types/stats').UnitPowType })}
-              style={{
-                background: 'rgba(15, 23, 42, 0.6)',
-                border: '1px solid rgba(255,255,255,0.1)',
-                borderRadius: '8px',
-                padding: '6px 14px',
-                color: '#94a3b8',
-                fontSize: '0.8rem',
-                outline: 'none',
-                cursor: 'pointer'
-              }}
-            >
-              <option value="total_pow">Total Power Metric</option>
-              <option value="archer_pow">Archer Power Metric</option>
-              <option value="cav_pow">Cav Power Metric</option>
-              <option value="siege_pow">Siege Power Metric</option>
-            </select>
-
-
             <button
               onClick={() => onFiltersChange && onFiltersChange({ ...filters, wocOnly: !filters.wocOnly })}
               style={{

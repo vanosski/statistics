@@ -118,14 +118,17 @@ const TopFiveWidget: React.FC<TopFiveWidgetProps> = ({
     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
       {rows.map((p, idx) => {
         const tier = tierLabel?.(p);
+        const maxVal = rows.length > 0 ? Math.max(...rows.map(value), 1) : 1;
+        const barPct = Math.min(100, Math.round((value(p) / maxVal) * 100));
+        const isFirst = idx === 0;
         return (
           <div
             key={`${p.server}-${p.name}`}
             onClick={() => onOpenPlayer(p.name)}
             className="home-top5-row"
             style={{
-              background: 'rgba(15, 23, 42, 0.7)',
-              border: '1px solid rgba(255, 255, 255, 0.05)',
+              background: isFirst ? 'linear-gradient(90deg, rgba(250, 204, 21, 0.12), rgba(15, 23, 42, 0.8))' : 'rgba(15, 23, 42, 0.7)',
+              border: isFirst ? '1px solid rgba(250, 204, 21, 0.45)' : '1px solid rgba(255, 255, 255, 0.05)',
               borderRadius: '8px',
               padding: '8px 10px',
               cursor: 'pointer',
@@ -136,22 +139,25 @@ const TopFiveWidget: React.FC<TopFiveWidgetProps> = ({
               e.currentTarget.style.borderColor = `${accent}88`;
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.background = 'rgba(15, 23, 42, 0.7)';
-              e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.05)';
+              e.currentTarget.style.background = isFirst ? 'linear-gradient(90deg, rgba(250, 204, 21, 0.12), rgba(15, 23, 42, 0.8))' : 'rgba(15, 23, 42, 0.7)';
+              e.currentTarget.style.borderColor = isFirst ? '1px solid rgba(250, 204, 21, 0.45)' : 'rgba(255, 255, 255, 0.05)';
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-              <span style={{ fontFamily: 'Space Grotesk', fontWeight: 800, fontSize: '0.8rem', color: rankMedalColor(idx), width: '18px', flexShrink: 0 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0, flex: 1 }}>
+              <span style={{ fontFamily: 'Space Grotesk', fontWeight: 800, fontSize: '0.8rem', color: rankMedalColor(idx), width: '20px', flexShrink: 0 }}>
                 #{idx + 1}
               </span>
-              <div style={{ minWidth: 0 }}>
+              <div style={{ minWidth: 0, flex: 1 }}>
                 <div style={{ fontWeight: 700, color: '#fff', fontSize: '0.82rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {p.name}
                   {showWoc && p.is_woc_leader && (
                     <Shield size={11} color="#10b981" style={{ display: 'inline', marginLeft: '4px', verticalAlign: 'middle' }} />
                   )}
                 </div>
-                <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{p.server}</div>
+                <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginBottom: '4px' }}>{p.server}</div>
+                <div style={{ height: '4px', width: '100%', background: 'rgba(255, 255, 255, 0.08)', borderRadius: '999px', overflow: 'hidden' }}>
+                  <div style={{ height: '100%', width: `${barPct}%`, background: `linear-gradient(90deg, ${accent}, ${accent}aa)`, borderRadius: '999px' }} />
+                </div>
               </div>
             </div>
             <div className="home-top5-row-stats" style={{ textAlign: 'right', flexShrink: 0 }}>

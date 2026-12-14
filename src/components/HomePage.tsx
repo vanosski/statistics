@@ -343,7 +343,12 @@ export const HomePage: React.FC<HomePageProps> = ({
             <span className="home-stat-num glitch" data-text={sPlusCount}>{sPlusCount}</span>
             <span className="home-stat-lbl">S+ tier</span>
           </div>
-          <div className="home-stat-tile home-stat-green">
+          <div
+            className="home-stat-tile home-stat-green"
+            onClick={() => onNavigate('kingdoms')}
+            style={{ cursor: 'pointer' }}
+            title="View Kingdoms"
+          >
             <Crown size={22} strokeWidth={2.25} />
             <span className="home-stat-num home-stat-kd glitch" data-text={rankedKingdoms[0]?.server || 'N/A'}>{rankedKingdoms[0]?.server || 'N/A'}</span>
             <span className="home-stat-lbl">Rank #1 KD</span>

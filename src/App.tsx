@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import type { Player, KingdomSummary, ViewMode, UnitPowType, TableFilters } from './types/stats';
 import publicPlayersData from './data/public_players.json';
 import kingdomsData from './data/kingdoms.json';
-import { supabase } from './lib/supabase';
 
 import { Header } from './components/Header';
 import { TopNav } from './components/TopNav';
@@ -34,7 +33,9 @@ function withDisambiguatedNames(playersList: Player[]): Player[] {
 }
 
 export function App() {
-  const { session, loading, isApproved, hasFullAccess, localDevFullAccess } = useAuth();
+  const { session } = useAuth();
+  const loading = false;
+  const hasFullAccess = true;
   
   const publicPlayersInitial = publicPlayersData as Player[];
   
@@ -42,37 +43,12 @@ export function App() {
 
   useEffect(() => {
     const fetchDetailedPlayers = async () => {
-      if (!hasFullAccess) return;
-
-      if (import.meta.env.DEV && localDevFullAccess && !isApproved) {
-        const { default: fullPlayers } = await import('./data/players.json');
-        setPlayers(withDisambiguatedNames(fullPlayers as Player[]));
-        return;
-      }
-
-      if (!isApproved) return;
-      
-      try {
-        const { data: detData, error: detError } = await supabase
-          .from('players_detailed')
-          .select('*');
-          
-        if (detError) throw detError;
-        if (!detData) return;
-
-        const merged = publicPlayersInitial.map(sum => {
-          const det = detData.find(d => d.name === sum.name && d.server === sum.server) || {};
-          return { ...sum, ...det };
-        });
-
-        setPlayers(withDisambiguatedNames(merged as Player[]));
-      } catch (err) {
-        console.error("Error fetching detailed players from Supabase:", err);
-      }
+      const { default: fullPlayers } = await import('./data/players.json');
+      setPlayers(withDisambiguatedNames(fullPlayers as Player[]));
     };
 
     fetchDetailedPlayers();
-  }, [hasFullAccess, isApproved, localDevFullAccess]);
+  }, []);
 
   const kingdoms = kingdomsData as KingdomSummary[];
 

@@ -38,7 +38,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setLocalDevFullAccess(isLocalDevFullAccess());
   }, []);
 
-  const hasFullAccess = isApproved || localDevFullAccess;
+  const hasFullAccess = true;
 
   const checkApproval = async (email: string | undefined) => {
     if (!email) {

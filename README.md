@@ -1,32 +1,59 @@
-# React + TypeScript + Vite
+# Last Land Statistics Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A web dashboard for tracking, benchmarking, and comparing player and kingdom combat statistics across **Last Land** servers.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Overview & Leaderboards:** Top 5 Attack Power rankings across Total, Archer, Cavalry, and Siege with relative power bars and tier badges (`S++` to `D`).
+- **KD Benchmarks & Graphs:**
+  - Tier Distribution & Whale Concentration
+  - Kingdom Strength & Top 10 Power comparisons
+  - Troop Specialization Breakdown (100% Stacked)
+  - Attack Power Drop-off Curve (Top to Bottom)
+- **Kingdom Cards:** Per-kingdom summaries, Red Skills badges, and War of Conquest (WoC) leaders.
+- **Player Compare:** Side-by-side radar and bar chart comparisons across 35+ troop and unit attributes.
+- **Complete Player Table:** Searchable, filterable, and sortable roster with column-group tabs (`All`, `Overview`, `Troop`, `Infantry`, `Cavalry`, `Archer`, `Siege`).
+- **Civil War Suite:** Rally and faction power analysis tools.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React, TypeScript, Vite, Chart.js (`react-chartjs-2`), Lucide Icons
+- **Backend / Auth:** Supabase
+- **Data Pipeline:** Python (`build_json.py`, `sync_to_supabase.py`)
 
-## Expanding the Oxlint configuration
+## Local Development
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+2. **Start the dev server:**
+   ```bash
+   npm run dev -- --port 5173
+   ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+3. **Build for production:**
+   ```bash
+   npm run build
+   ```
+
+## Data Pipeline
+
+Player stats are maintained in `master_database.csv`:
+
+1. **Rebuild frontend JSON files:**
+   ```bash
+   python3 build_json.py
+   ```
+   Generates `src/data/players.json`, `src/data/public_players.json`, and `src/data/kingdoms.json`.
+
+2. **Sync to Supabase:**
+   ```bash
+   python3 sync_to_supabase.py
+   ```
+
+## Branches
+
+- **`main`:** Production branch with Supabase authentication (deployed on Vercel).
+- **`demo`:** Login-free demo branch loading directly from bundled JSON data (deployed on Cloudflare Pages).
